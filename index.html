@@ -433,6 +433,14 @@ function resetAccount(next) {
 
 function useSnapshot(snapshot) {
   const normalize = value => value.replace(/[‘’]/g,"'");
+  const numericValue = value => {
+    const text = String(value ?? '').trim().replaceAll(',', '');
+    const match = text.match(/^(\d+(?:\.\d+)?)([kmb])?$/i);
+    if (!match) return NaN;
+    const multiplier = {k: 1e3, m: 1e6, b: 1e9}[match[2]?.toLowerCase()] ?? 1;
+    const result = Number(match[1]) * multiplier;
+    return Number.isSafeInteger(result) ? result : NaN;
+  };
   const counts = {...snapshot.records};
   for (const [source,table] of [['Harmony',harmony],['Globetrotter',regions]]) {
     for (const [id,name,region] of parse(table)) {
@@ -444,7 +452,7 @@ function useSnapshot(snapshot) {
   for (const [id,live] of Object.entries(counts)) {
     const record = fullRows.get(id);
     if (record) {
-      const reported = live.value === undefined ? NaN : Number(String(live.value).replaceAll(',',''));
+      const reported = numericValue(live.value);
       record.input.removeAttribute('title');
       if (isCount(reported)) {
         record.input.value = reported;
