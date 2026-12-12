@@ -216,6 +216,7 @@ const format = new Intl.NumberFormat('en-GB');
 const storageKey = 'lol-challenges-euw-emerald-darling-mirka-v1';
 const parse = data => data.split('\n').map(line => line.split('|'));
 const fullRows = new Map();
+const scoredBodies = new Map();
 const references = new Map();
 const status = document.querySelector('#status');
 const points = document.querySelector('#points');
@@ -278,8 +279,10 @@ function addTable(parent, title, sourceRows, scored) {
       master.className = 'num';
       next.className = 'num';
       remaining.className = 'num gain';
-      const record = {row,input,next,remaining,targets,base:+current,section:parent.id};
+      const record = {row,input,next,remaining,targets,base:+current,section:parent.id,order:fullRows.size,distance:Infinity};
       fullRows.set(id,record);
+      if (!scoredBodies.has(body)) scoredBodies.set(body,[]);
+      scoredBodies.get(body).push(record);
       input.addEventListener('change', () => {
         const value = input.valueAsNumber;
         if (isCount(value) && value >= record.base) edits.values[id] = value;
@@ -329,9 +332,11 @@ function persist() {
 function update() {
   let routePoints = 0;
   let routeCompleteData = true;
-  for (const {row,input,next,remaining,targets,section} of fullRows.values()) {
+  for (const record of fullRows.values()) {
+    const {row,input,next,remaining,targets,section} = record;
     const value = input.valueAsNumber;
     if (!isCount(value)) {
+      record.distance = Infinity;
       if (section === 'route') routeCompleteData = false;
       next.textContent = '—';
       remaining.textContent = '—';
@@ -341,10 +346,15 @@ function update() {
     const level = pointTier(targets,value);
     const left = 100 - (weights[level] ?? 0);
     const nextLevel = targets.findIndex((target,index)=>target !== null && index > level);
+    record.distance = nextLevel < 0 ? Infinity : Math.max(0,targets[nextLevel] - value);
     next.textContent = nextLevel < 0 ? 'Point cap reached' : tiers[nextLevel]+' '+display(targets[nextLevel])+' (+'+(weights[nextLevel]-(weights[level] ?? 0))+')';
     remaining.textContent = left ? '+'+display(left) : '0';
     row.dataset.complete = String(!left);
     if (section === 'route') routePoints += left;
+  }
+  for (const [body,records] of scoredBodies) {
+    records.sort((a,b) => a.distance - b.distance || a.order - b.order);
+    body.append(...records.map(record => record.row));
   }
   document.querySelector('#plan').textContent = routeCompleteData ? '+'+display(routePoints) : '—';
   document.querySelector('#gap').textContent = isCount(points.valueAsNumber) ? display(Math.max(0,24500-points.valueAsNumber)) : '—';
