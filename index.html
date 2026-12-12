@@ -79,6 +79,10 @@ nav{display:flex;gap:15px;flex-wrap:wrap;margin:15px 0 25px;font-size:.88rem;fon
 <label for="riot-id">Find a player by Riot ID<input id="riot-id" type="search" value="EmeraldDarling#Mirka" placeholder="GameName#Tag" required></label>
 <button type="submit" class="primary">Look up player</button>
 </form>
+<div class="toolbar" id="fixed-profiles" hidden>
+<label for="profile-picker">Choose a tracked profile<select id="profile-picker"></select></label>
+<button id="profile-refresh" class="primary" type="button">Reload snapshot</button>
+</div>
 <div class="toolbar">
 <label for="search">Find a challenge<input id="search" type="search" placeholder="Search name or requirement"></label>
 <label class="check"><input id="unfinished" type="checkbox"> Hide point-capped challenges</label>
@@ -92,6 +96,7 @@ nav{display:flex;gap:15px;flex-wrap:wrap;margin:15px 0 25px;font-size:.88rem;fon
 <footer class="small"><p>Progress comes from the selected public profile. The original route and milestones use <a href="https://challenges.lol/user/EmeraldDarling/Mirka">the EmeraldDarling#Mirka snapshot</a>, <a href="https://challenges.lol/challenges">the challenge catalog</a>, and <a href="https://challenges.lol/leaderboards/euw">the EUW challenge leaderboard</a>. Each challenge name links to its reference page.</p>
 <p>Points per individual tier are 5 / 10 / 15 / 25 / 40 / 60 / 100 from Iron through Master. Further ranks earn no additional points on that card. Group milestones are shown separately and excluded from the solo route estimate. Grandmaster and Challenger are displayed as point-capped.</p></footer>
 </main>
+<script src="config.js"></script>
 <script>
 const tiers = ['Iron','Bronze','Silver','Gold','Platinum','Diamond','Master'];
 const weights = [5,10,15,25,40,60,100];
@@ -439,7 +444,7 @@ function useSnapshot(snapshot) {
   for (const [id,live] of Object.entries(counts)) {
     const record = fullRows.get(id);
     if (record) {
-      const reported = live.value === undefined ? NaN : Number(live.value.replaceAll(',',''));
+      const reported = live.value === undefined ? NaN : Number(String(live.value).replaceAll(',',''));
       record.input.removeAttribute('title');
       if (isCount(reported)) {
         record.input.value = reported;
@@ -471,7 +476,9 @@ async function sync(manual = false) {
   syncButton.disabled = true;
   clearTimeout(unlock);
   try {
-    const response = await fetch('/live?riotId='+encodeURIComponent(requested),
+    const base = typeof window.LEAGUE_TRACKER_API === 'string'
+      ? window.LEAGUE_TRACKER_API.replace(/\/$/,'') : '';
+    const response = await fetch(base+'/live?riotId='+encodeURIComponent(requested),
       {method:manual ? 'POST' : 'GET',headers:{'X-Dashboard':'1'}});
     if (!response.ok) throw new Error();
     const state = await response.json();
@@ -491,7 +498,9 @@ async function sync(manual = false) {
   }
 }
 
-if (location.origin === 'http://127.0.0.1:8765') {
+const configuredApi = typeof window.LEAGUE_TRACKER_API === 'string'
+  ? window.LEAGUE_TRACKER_API.replace(/\/$/,'') : '';
+if (configuredApi || location.origin === 'http://127.0.0.1:8765') {
   const lookup = document.querySelector('#lookup');
   const riotInput = document.querySelector('#riot-id');
   lookup.hidden = false;
@@ -512,6 +521,44 @@ if (location.origin === 'http://127.0.0.1:8765') {
   document.addEventListener('visibilitychange',()=>sync());
   sync();
   setInterval(sync,5000);
+} else {
+  const profileBar = document.querySelector('#fixed-profiles');
+  const picker = document.querySelector('#profile-picker');
+  const refresh = document.querySelector('#profile-refresh');
+  let profiles = [];
+  let selectedSlug = '';
+  async function loadProfile(slug) {
+    const profile = profiles.find(item => item.slug === slug);
+    if (!profile) return;
+    selectedSlug = slug;
+    resetAccount(profile.riotId);
+    liveStatus.textContent = 'Loading saved snapshot for '+profile.label+'…';
+    try {
+      const response = await fetch('data/profiles/'+encodeURIComponent(slug)+'.json?'+Date.now(), {cache:'no-store'});
+      if (!response.ok) throw new Error();
+      useSnapshot(await response.json());
+      liveStatus.textContent = 'Snapshot refreshed '+new Date(appliedAt).toLocaleString()+'. Run the GitHub Action to fetch newer data.';
+    } catch {
+      liveStatus.textContent = 'No snapshot exists yet. Run the Refresh challenge profiles workflow.';
+    }
+  }
+  async function loadProfiles() {
+    try {
+      const response = await fetch('profiles.json?'+Date.now(), {cache:'no-store'});
+      if (!response.ok) throw new Error();
+      profiles = await response.json();
+      for (const profile of profiles) picker.append(new Option(profile.label, profile.slug));
+      profileBar.hidden = false;
+      selectedSlug = profiles.find(profile => profile.riotId.toLowerCase() === originalAccount.toLowerCase())?.slug ?? profiles[0]?.slug;
+      picker.value = selectedSlug;
+      await loadProfile(selectedSlug);
+    } catch {
+      liveStatus.textContent = 'The fixed profile list could not be loaded.';
+    }
+  }
+  picker.addEventListener('change', () => loadProfile(picker.value));
+  refresh.addEventListener('click', () => loadProfile(selectedSlug));
+  loadProfiles();
 }
 </script>
 </body>

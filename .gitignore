@@ -1,0 +1,15 @@
+# Local/editor files
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Temporary exports and local snapshots
+*-Challenge-Edits.json
+*.tmp
+*.log
+config.js
+
+# PowerShell history and local tooling output
+*.bak
+*.swp
