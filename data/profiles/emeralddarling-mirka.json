@@ -1,0 +1,316 @@
+{
+  "updatedAt": "2026-12-12T20:53:40.624Z",
+  "points": 23365,
+  "records": {
+    "101301": {
+      "value": "96",
+      "tier": "Diamond"
+    },
+    "101305": {
+      "value": "134",
+      "tier": "Master"
+    },
+    "103102": {
+      "value": "98",
+      "tier": "Master"
+    },
+    "103206": {
+      "value": "388",
+      "tier": "Master"
+    },
+    "202101": {
+      "value": "27",
+      "tier": "Diamond"
+    },
+    "202201": {
+      "value": "228",
+      "tier": "Master"
+    },
+    "202205": {
+      "value": "9",
+      "tier": "Platinum"
+    },
+    "203104": {
+      "value": "58",
+      "tier": "Master"
+    },
+    "203106": {
+      "value": "71",
+      "tier": "Master"
+    },
+    "203202": {
+      "value": "1",
+      "tier": "Gold"
+    },
+    "203301": {
+      "value": "2,850",
+      "tier": "Master"
+    },
+    "203304": {
+      "value": "291",
+      "tier": "Diamond"
+    },
+    "203402": {
+      "value": "565",
+      "tier": "Diamond"
+    },
+    "203404": {
+      "value": "90",
+      "tier": "Master"
+    },
+    "203405": {
+      "value": "76",
+      "tier": "Diamond"
+    },
+    "203406": {
+      "value": "166",
+      "tier": "Diamond"
+    },
+    "203408": {
+      "value": "46",
+      "tier": "Diamond"
+    },
+    "203409": {
+      "value": "3",
+      "tier": "Master"
+    },
+    "204101": {
+      "value": "303",
+      "tier": "Master"
+    },
+    "210001": {
+      "value": "55",
+      "tier": "Diamond"
+    },
+    "210002": {
+      "value": "7",
+      "tier": "Gold"
+    },
+    "210005": {
+      "value": "287",
+      "tier": "Master"
+    },
+    "301101": {
+      "value": "91",
+      "tier": "Platinum"
+    },
+    "302201": {
+      "value": "61",
+      "tier": "Platinum"
+    },
+    "302305": {
+      "value": "1,564",
+      "tier": "Master"
+    },
+    "302404": {
+      "value": "131",
+      "tier": "Platinum"
+    },
+    "303201": {
+      "value": "42",
+      "tier": "Diamond"
+    },
+    "303202": {
+      "value": "3",
+      "tier": "Silver"
+    },
+    "303203": {
+      "value": "18",
+      "tier": "Diamond"
+    },
+    "303204": {
+      "value": "1",
+      "tier": "Iron"
+    },
+    "303205": {
+      "value": "16",
+      "tier": "Gold"
+    },
+    "303301": {
+      "value": "57",
+      "tier": "Silver"
+    },
+    "303302": {
+      "value": "8",
+      "tier": "Silver"
+    },
+    "303303": {
+      "value": "1,110",
+      "tier": "Master"
+    },
+    "303401": {
+      "value": "5",
+      "tier": "Master"
+    },
+    "303403": {
+      "value": "1",
+      "tier": "Platinum"
+    },
+    "303404": {
+      "value": "2",
+      "tier": "Platinum"
+    },
+    "303405": {
+      "value": "1",
+      "tier": "Platinum"
+    },
+    "303408": {
+      "value": "5",
+      "tier": "Master"
+    },
+    "303411": {
+      "value": "2",
+      "tier": "Platinum"
+    },
+    "303502": {
+      "value": "1",
+      "tier": "Platinum"
+    },
+    "303504": {
+      "value": "2",
+      "tier": "Platinum"
+    },
+    "303506": {
+      "value": "2",
+      "tier": "Platinum"
+    },
+    "303507": {
+      "value": "4",
+      "tier": "Diamond"
+    },
+    "303511": {
+      "value": "6",
+      "tier": "Master"
+    },
+    "303512": {
+      "value": "2",
+      "tier": "Platinum"
+    },
+    "401101": {
+      "value": "2,351",
+      "tier": "Gold"
+    },
+    "401104": {
+      "value": "63",
+      "tier": "Platinum"
+    },
+    "401105": {
+      "value": "42",
+      "tier": "Diamond"
+    },
+    "401107": {
+      "value": "31",
+      "tier": "Platinum"
+    },
+    "401201": {
+      "value": "6",
+      "tier": "Silver"
+    },
+    "401202": {
+      "value": "3",
+      "tier": "Bronze"
+    },
+    "401203": {
+      "value": "32",
+      "tier": "Diamond"
+    },
+    "401204": {
+      "value": "10",
+      "tier": "Platinum"
+    },
+    "401205": {
+      "value": "22",
+      "tier": "Master"
+    },
+    "401206": {
+      "value": "2",
+      "tier": "Bronze"
+    },
+    "401207": {
+      "value": "4",
+      "tier": "Bronze"
+    },
+    "401208": {
+      "value": "2",
+      "tier": "Bronze"
+    },
+    "401209": {
+      "value": "24",
+      "tier": "Platinum"
+    },
+    "401210": {
+      "value": "8",
+      "tier": "Gold"
+    },
+    "401211": {
+      "value": "18",
+      "tier": "Diamond"
+    },
+    "401212": {
+      "value": "2",
+      "tier": "Bronze"
+    },
+    "402101": {
+      "value": "399",
+      "tier": "Master"
+    },
+    "402201": {
+      "value": "58",
+      "tier": "Master"
+    },
+    "402203": {
+      "value": "1,190",
+      "tier": "Diamond"
+    },
+    "402204": {
+      "value": "22.8K",
+      "tier": "Platinum"
+    },
+    "402205": {
+      "value": "5,926",
+      "tier": "Diamond"
+    },
+    "402208": {
+      "value": "329",
+      "tier": "Master"
+    },
+    "501003": {
+      "value": "22",
+      "tier": "Master"
+    },
+    "501005": {
+      "value": "22",
+      "tier": "Master"
+    },
+    "501007": {
+      "value": "1",
+      "tier": "Gold"
+    },
+    "501008": {
+      "value": "2",
+      "tier": "Platinum"
+    },
+    "501010": {
+      "value": "4",
+      "tier": "Diamond"
+    },
+    "501012": {
+      "value": "1",
+      "tier": "Gold"
+    },
+    "502003": {
+      "value": "232",
+      "tier": "Master"
+    },
+    "502004": {
+      "value": "199",
+      "tier": "Master"
+    }
+  },
+  "tables": {},
+  "source": "challenges.lol",
+  "account": {
+    "gameName": "EmeraldDarling",
+    "tagLine": "Mirka"
+  }
+}

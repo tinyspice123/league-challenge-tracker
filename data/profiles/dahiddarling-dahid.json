@@ -1,0 +1,728 @@
+{
+  "updatedAt": "2026-12-12T20:53:38.611Z",
+  "points": 10615,
+  "records": {
+    "101103": {
+      "value": "4",
+      "tier": "Platinum"
+    },
+    "101104": {
+      "value": "51",
+      "tier": "Diamond"
+    },
+    "101105": {
+      "value": "1,005",
+      "tier": "Diamond"
+    },
+    "101106": {
+      "value": "3",
+      "tier": "Diamond"
+    },
+    "101107": {
+      "value": "13.1K",
+      "tier": "Diamond"
+    },
+    "101108": {
+      "value": "3",
+      "tier": "Diamond"
+    },
+    "101201": {
+      "value": "14.3K",
+      "tier": "Platinum"
+    },
+    "101202": {
+      "value": "24.7K",
+      "tier": "Diamond"
+    },
+    "101203": {
+      "value": "2,010",
+      "tier": "Master"
+    },
+    "101204": {
+      "value": "12.9K",
+      "tier": "Platinum"
+    },
+    "101205": {
+      "value": "4",
+      "tier": "Platinum"
+    },
+    "101301": {
+      "value": "40",
+      "tier": "Platinum"
+    },
+    "101302": {
+      "value": "60",
+      "tier": "Master"
+    },
+    "101303": {
+      "value": "5",
+      "tier": "Platinum"
+    },
+    "101305": {
+      "value": "1",
+      "tier": "Bronze"
+    },
+    "101307": {
+      "value": "175",
+      "tier": "Diamond"
+    },
+    "103101": {
+      "value": "4",
+      "tier": "Platinum"
+    },
+    "103102": {
+      "value": "11",
+      "tier": "Platinum"
+    },
+    "103201": {
+      "value": "37",
+      "tier": "Platinum"
+    },
+    "103202": {
+      "value": "5",
+      "tier": "Platinum"
+    },
+    "103203": {
+      "value": "19",
+      "tier": "Platinum"
+    },
+    "103206": {
+      "value": "57",
+      "tier": "Platinum"
+    },
+    "103303": {
+      "value": "24",
+      "tier": "Platinum"
+    },
+    "120001": {
+      "value": "11",
+      "tier": "Gold"
+    },
+    "120002": {
+      "value": "8",
+      "tier": "Silver"
+    },
+    "120003": {
+      "value": "148",
+      "tier": "Bronze"
+    },
+    "201001": {
+      "value": "45",
+      "tier": "Platinum"
+    },
+    "201002": {
+      "value": "7",
+      "tier": "Platinum"
+    },
+    "201003": {
+      "value": "17",
+      "tier": "Master"
+    },
+    "201004": {
+      "value": "38",
+      "tier": "Master"
+    },
+    "202101": {
+      "value": "1",
+      "tier": "Silver"
+    },
+    "202102": {
+      "value": "14",
+      "tier": "Gold"
+    },
+    "202103": {
+      "value": "17",
+      "tier": "Platinum"
+    },
+    "202104": {
+      "value": "175",
+      "tier": "Diamond"
+    },
+    "202105": {
+      "value": "45",
+      "tier": "Platinum"
+    },
+    "202201": {
+      "value": "57",
+      "tier": "Platinum"
+    },
+    "202202": {
+      "value": "120",
+      "tier": "Diamond"
+    },
+    "202203": {
+      "value": "9",
+      "tier": "Silver"
+    },
+    "202204": {
+      "value": "112",
+      "tier": "Platinum"
+    },
+    "202301": {
+      "value": "2",
+      "tier": "Platinum"
+    },
+    "202302": {
+      "value": "2",
+      "tier": "Diamond"
+    },
+    "202303": {
+      "value": "13",
+      "tier": "Gold"
+    },
+    "202305": {
+      "value": "235",
+      "tier": "Master"
+    },
+    "203101": {
+      "value": "16",
+      "tier": "Diamond"
+    },
+    "203104": {
+      "value": "5",
+      "tier": "Gold"
+    },
+    "203105": {
+      "value": "1",
+      "tier": "Gold"
+    },
+    "203106": {
+      "value": "3",
+      "tier": "Gold"
+    },
+    "203201": {
+      "value": "27",
+      "tier": "Diamond"
+    },
+    "203203": {
+      "value": "734",
+      "tier": "Platinum"
+    },
+    "203301": {
+      "value": "201",
+      "tier": "Gold"
+    },
+    "203302": {
+      "value": "203",
+      "tier": "Platinum"
+    },
+    "203303": {
+      "value": "248",
+      "tier": "Platinum"
+    },
+    "203304": {
+      "value": "41",
+      "tier": "Gold"
+    },
+    "203305": {
+      "value": "9",
+      "tier": "Gold"
+    },
+    "203401": {
+      "value": "72",
+      "tier": "Platinum"
+    },
+    "203402": {
+      "value": "22",
+      "tier": "Silver"
+    },
+    "203403": {
+      "value": "1",
+      "tier": "Gold"
+    },
+    "203404": {
+      "value": "3",
+      "tier": "Silver"
+    },
+    "203405": {
+      "value": "3",
+      "tier": "Bronze"
+    },
+    "203406": {
+      "value": "26",
+      "tier": "Gold"
+    },
+    "203408": {
+      "value": "2",
+      "tier": "Silver"
+    },
+    "204101": {
+      "value": "40",
+      "tier": "Gold"
+    },
+    "204102": {
+      "value": "123",
+      "tier": "Diamond"
+    },
+    "204103": {
+      "value": "121",
+      "tier": "Diamond"
+    },
+    "204201": {
+      "value": "7",
+      "tier": "Platinum"
+    },
+    "204202": {
+      "value": "106",
+      "tier": "Diamond"
+    },
+    "210001": {
+      "value": "12",
+      "tier": "Silver"
+    },
+    "210002": {
+      "value": "1",
+      "tier": "Bronze"
+    },
+    "210003": {
+      "value": "101",
+      "tier": "Diamond"
+    },
+    "210004": {
+      "value": "5",
+      "tier": "Diamond"
+    },
+    "210005": {
+      "value": "52",
+      "tier": "Platinum"
+    },
+    "210006": {
+      "value": "2",
+      "tier": "Gold"
+    },
+    "301101": {
+      "value": "19",
+      "tier": "Silver"
+    },
+    "301104": {
+      "value": "15",
+      "tier": "Gold"
+    },
+    "301202": {
+      "value": "44",
+      "tier": "Diamond"
+    },
+    "301203": {
+      "value": "4",
+      "tier": "Diamond"
+    },
+    "301302": {
+      "value": "61",
+      "tier": "Platinum"
+    },
+    "301304": {
+      "value": "9",
+      "tier": "Master"
+    },
+    "302101": {
+      "value": "60",
+      "tier": "Diamond"
+    },
+    "302102": {
+      "value": "39",
+      "tier": "Platinum"
+    },
+    "302104": {
+      "value": "2",
+      "tier": "Platinum"
+    },
+    "302106": {
+      "value": "38",
+      "tier": "Platinum"
+    },
+    "302201": {
+      "value": "5",
+      "tier": "Silver"
+    },
+    "302203": {
+      "value": "36",
+      "tier": "Platinum"
+    },
+    "302301": {
+      "value": "689",
+      "tier": "Diamond"
+    },
+    "302302": {
+      "value": "4,453",
+      "tier": "Diamond"
+    },
+    "302303": {
+      "value": "241",
+      "tier": "Platinum"
+    },
+    "302304": {
+      "value": "1,770",
+      "tier": "Platinum"
+    },
+    "302305": {
+      "value": "286",
+      "tier": "Platinum"
+    },
+    "302401": {
+      "value": "71",
+      "tier": "Platinum"
+    },
+    "302402": {
+      "value": "270",
+      "tier": "Diamond"
+    },
+    "302404": {
+      "value": "18",
+      "tier": "Bronze"
+    },
+    "303201": {
+      "value": "12",
+      "tier": "Gold"
+    },
+    "303202": {
+      "value": "1",
+      "tier": "Bronze"
+    },
+    "303203": {
+      "value": "9",
+      "tier": "Platinum"
+    },
+    "303204": {
+      "value": "1",
+      "tier": "Iron"
+    },
+    "303205": {
+      "value": "3",
+      "tier": "Bronze"
+    },
+    "303301": {
+      "value": "9",
+      "tier": "Bronze"
+    },
+    "303302": {
+      "value": "3",
+      "tier": "Bronze"
+    },
+    "303303": {
+      "value": "242",
+      "tier": "Platinum"
+    },
+    "303401": {
+      "value": "3",
+      "tier": "Diamond"
+    },
+    "303404": {
+      "value": "1",
+      "tier": "Platinum"
+    },
+    "303408": {
+      "value": "5",
+      "tier": "Master"
+    },
+    "303411": {
+      "value": "2",
+      "tier": "Platinum"
+    },
+    "303502": {
+      "value": "1",
+      "tier": "Platinum"
+    },
+    "303504": {
+      "value": "2",
+      "tier": "Platinum"
+    },
+    "303505": {
+      "value": "9",
+      "tier": "Master"
+    },
+    "303506": {
+      "value": "2",
+      "tier": "Platinum"
+    },
+    "303507": {
+      "value": "4",
+      "tier": "Diamond"
+    },
+    "303508": {
+      "value": "5",
+      "tier": "Diamond"
+    },
+    "303511": {
+      "value": "6",
+      "tier": "Master"
+    },
+    "303512": {
+      "value": "2",
+      "tier": "Platinum"
+    },
+    "401101": {
+      "value": "916",
+      "tier": "Silver"
+    },
+    "401102": {
+      "value": "2.6M",
+      "tier": "Master"
+    },
+    "401103": {
+      "value": "261.4K",
+      "tier": "Diamond"
+    },
+    "401104": {
+      "value": "30",
+      "tier": "Gold"
+    },
+    "401105": {
+      "value": "13",
+      "tier": "Silver"
+    },
+    "401106": {
+      "value": "66",
+      "tier": "Gold"
+    },
+    "401107": {
+      "value": "3",
+      "tier": "Bronze"
+    },
+    "401201": {
+      "value": "2",
+      "tier": "Bronze"
+    },
+    "401202": {
+      "value": "3",
+      "tier": "Bronze"
+    },
+    "401203": {
+      "value": "6",
+      "tier": "Silver"
+    },
+    "401204": {
+      "value": "7",
+      "tier": "Gold"
+    },
+    "401205": {
+      "value": "4",
+      "tier": "Silver"
+    },
+    "401206": {
+      "value": "3",
+      "tier": "Silver"
+    },
+    "401209": {
+      "value": "1",
+      "tier": "Bronze"
+    },
+    "401210": {
+      "value": "1",
+      "tier": "Bronze"
+    },
+    "401211": {
+      "value": "2",
+      "tier": "Bronze"
+    },
+    "401212": {
+      "value": "1",
+      "tier": "Bronze"
+    },
+    "401301": {
+      "value": "31",
+      "tier": "Silver"
+    },
+    "401302": {
+      "value": "87",
+      "tier": "Platinum"
+    },
+    "401303": {
+      "value": "58",
+      "tier": "Gold"
+    },
+    "401304": {
+      "value": "11",
+      "tier": "Bronze"
+    },
+    "401305": {
+      "value": "26",
+      "tier": "Bronze"
+    },
+    "401306": {
+      "value": "7",
+      "tier": "Bronze"
+    },
+    "402101": {
+      "value": "48",
+      "tier": "Gold"
+    },
+    "402102": {
+      "value": "378",
+      "tier": "Diamond"
+    },
+    "402103": {
+      "value": "12",
+      "tier": "Platinum"
+    },
+    "402104": {
+      "value": "166",
+      "tier": "Platinum"
+    },
+    "402105": {
+      "value": "157",
+      "tier": "Platinum"
+    },
+    "402106": {
+      "value": "1",
+      "tier": "Platinum"
+    },
+    "402107": {
+      "value": "1,535",
+      "tier": "Platinum"
+    },
+    "402108": {
+      "value": "3,936",
+      "tier": "Diamond"
+    },
+    "402109": {
+      "value": "22",
+      "tier": "Platinum"
+    },
+    "402201": {
+      "value": "5",
+      "tier": "Gold"
+    },
+    "402202": {
+      "value": "235",
+      "tier": "Gold"
+    },
+    "402203": {
+      "value": "124",
+      "tier": "Silver"
+    },
+    "402204": {
+      "value": "2,276",
+      "tier": "Silver"
+    },
+    "402205": {
+      "value": "122",
+      "tier": "Bronze"
+    },
+    "402206": {
+      "value": "472",
+      "tier": "Platinum"
+    },
+    "402207": {
+      "value": "156",
+      "tier": "Diamond"
+    },
+    "402208": {
+      "value": "27",
+      "tier": "Gold"
+    },
+    "402210": {
+      "value": "764",
+      "tier": "Diamond"
+    },
+    "402401": {
+      "value": "1,548",
+      "tier": "Master"
+    },
+    "402402": {
+      "value": "4,144",
+      "tier": "Diamond"
+    },
+    "402403": {
+      "value": "1,109",
+      "tier": "Master"
+    },
+    "402404": {
+      "value": "244",
+      "tier": "Diamond"
+    },
+    "402406": {
+      "value": "13",
+      "tier": "Platinum"
+    },
+    "402407": {
+      "value": "28K",
+      "tier": "Platinum"
+    },
+    "402408": {
+      "value": "53.9K",
+      "tier": "Platinum"
+    },
+    "402409": {
+      "value": "5.1M",
+      "tier": "Diamond"
+    },
+    "402502": {
+      "value": "6,955",
+      "tier": "Diamond"
+    },
+    "402503": {
+      "value": "66.2K",
+      "tier": "Diamond"
+    },
+    "501001": {
+      "value": "306",
+      "tier": "Diamond"
+    },
+    "501002": {
+      "value": "9",
+      "tier": "Gold"
+    },
+    "501003": {
+      "value": "1",
+      "tier": "Bronze"
+    },
+    "501005": {
+      "value": "3",
+      "tier": "Platinum"
+    },
+    "501011": {
+      "value": "1",
+      "tier": "Gold"
+    },
+    "501012": {
+      "value": "1",
+      "tier": "Gold"
+    },
+    "502001": {
+      "value": "53",
+      "tier": "Diamond"
+    },
+    "502002": {
+      "value": "19",
+      "tier": "Platinum"
+    },
+    "502003": {
+      "value": "58",
+      "tier": "Platinum"
+    },
+    "502004": {
+      "value": "40",
+      "tier": "Platinum"
+    },
+    "504001": {
+      "value": "16",
+      "tier": "Diamond"
+    },
+    "504003": {
+      "value": "42",
+      "tier": "Master"
+    },
+    "504004": {
+      "value": "165",
+      "tier": "Master"
+    },
+    "510003": {
+      "value": "13",
+      "tier": "Master"
+    },
+    "510008": {
+      "value": "16",
+      "tier": "Diamond"
+    },
+    "510010": {
+      "value": "203",
+      "tier": "Master"
+    }
+  },
+  "tables": {},
+  "source": "challenges.lol",
+  "account": {
+    "gameName": "DahidDarling",
+    "tagLine": "Dahid"
+  }
+}
