@@ -19,6 +19,8 @@ test('Riot IDs are split into game name and tag', () => {
     gameName: 'EmeraldDarling', tagLine: 'Mirka'
   });
   assert.equal(parseRiotId('missing-tag'), null);
+  assert.equal(parseRiotId(undefined), null);
+  assert.equal(parseRiotId({}), null);
   assert.equal(parseRiotId('#tag'), null);
   assert.equal(parseRiotId('name#'), null);
   assert.equal(parseRiotId('name#tag\u0000'), null);

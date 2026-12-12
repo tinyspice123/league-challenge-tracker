@@ -1,4 +1,5 @@
 export function parseRiotId(value) {
+  if (typeof value !== 'string') return null;
   const separator = value.lastIndexOf('#');
   if (separator <= 0) return null;
   const gameName = value.slice(0, separator).trim();
