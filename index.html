@@ -58,6 +58,22 @@ nav{display:flex;gap:15px;flex-wrap:wrap;margin:15px 0 25px;font-size:.88rem;fon
     tbody td:nth-child(n+3)::before{content:attr(data-label);display:block;color:var(--muted);font-size:.72rem;font-weight:700}
   }
 }
+
+/* Emerald theme */
+:root{--text:#102a24;--muted:#527068;--line:#cfe4dc;--accent:#087f5b}
+body{background:#effaf4;color:var(--text)}
+header{background:linear-gradient(135deg,#082d23 0%,#0b513b 58%,#087f5b 100%);border-bottom-color:#8ee6b2;box-shadow:0 10px 28px rgba(8,79,57,.16)}
+header p{color:#d8f6e5}.eyebrow{color:#a6f4c5}header a{color:#bdf8d3}
+.metric{background:rgba(6,47,35,.72);border-color:rgba(173,245,204,.27);box-shadow:inset 0 1px rgba(255,255,255,.07)}
+.toolbar{border-color:var(--line);box-shadow:0 5px 18px rgba(14,79,57,.06)}
+button.primary{background:#087f5b;border-color:#087f5b}button.primary:hover:not(:disabled){background:#056044}
+header button.primary{background:#b4edda;color:#073b2b;border-color:#b4edda}
+header button.primary:hover:not(:disabled){background:#d6fae8}
+nav a{background:#dff5e8;color:#075b42}nav a:hover,nav a:focus-visible{background:#c5edd7}
+thead th{background:#dcefe5;color:#164d3b}tbody tr:hover{background:#e8f8ef}
+.gain{color:#087f5b}a{color:#087f5b}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline-color:#0b8f67}
+@media print{header{background:#fff;box-shadow:none}}
 </style>
 </head>
 <body>
