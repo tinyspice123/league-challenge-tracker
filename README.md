@@ -11,9 +11,9 @@ A GitHub Pages dashboard for two fixed League of Legends challenge profiles, ref
 
 ## GitHub Pages and Actions setup
 
-Enable GitHub Pages for the repository's main branch. The workflow opens each public Challenges.lol profile in headless Chromium and writes snapshots to `data/profiles/`. No Riot API key or repository secret is required.
+Enable GitHub Pages using **GitHub Actions** in the repository's Pages settings. The deployment workflow publishes the repository on every push to `master`. The refresh workflow opens each public Challenges.lol profile in headless Chromium and writes snapshots to `data/profiles/`. No Riot API key or repository secret is required.
 
-The workflow runs every six hours and can also be started manually from the **Actions** tab.
+The refresh workflow runs every six hours and can also be started manually from the **Actions** tab. The Pages deployment runs after pushes to `master` and can also be started manually.
 
 ## Test before committing
 
