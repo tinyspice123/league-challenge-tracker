@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EmeraldDarling#Mirka | League Challenges</title>
+<style>
+:root{color-scheme:light;--text:#17283a;--muted:#4e6273;--line:#d7e0e8;--accent:#116358}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:var(--text);font:1rem/1.5 system-ui,sans-serif}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}header{background:#102437;color:#f5fafc;padding:40px 0 34px;border-bottom:4px solid #53ae9b}h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.04;letter-spacing:-.055em;margin:.32em 0}header p{max-width:680px;color:#d1e4eb;margin:.65em 0}.eyebrow{font-size:.77rem;letter-spacing:.13em;font-weight:750;color:#93dcc8;text-transform:uppercase}
+header a{color:#a7e7d5}a{color:var(--accent);text-underline-offset:.18em}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #087c78;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:25px 0 15px}.metric{padding:12px 14px;background:#1a3549;border:1px solid #355263;border-radius:10px}.metric label,.metric span{display:block;color:#c9dce4;font-size:.81rem}.metric strong,.metric input{font-size:1.45rem;font-weight:750;color:#fff}.metric input{background:#102437;border:1px solid #5b7788;border-radius:5px;width:100%;margin-top:4px;padding:2px 6px}
+main{padding:22px 0 40px}.toolbar{background:white;border:1px solid var(--line);border-radius:11px;padding:14px;display:flex;flex-flow:row wrap;gap:12px;align-items:end}.toolbar label{font-size:.83rem;font-weight:650;display:grid;gap:4px;flex:1;min-width:170px}.toolbar input[type=search],button{font:inherit;border:1px solid #aebdcb;background:#fff;border-radius:6px;padding:7px 10px;color:var(--text)}.toolbar label.check{flex:0 1 auto;display:flex;gap:6px;align-items:center;min-height:40px;min-width:auto}.toolbar button{font-size:.83rem;cursor:pointer}
+nav{display:flex;gap:15px;flex-wrap:wrap;margin:15px 0 25px;font-size:.88rem;font-weight:650}h2{font-size:1.55rem;letter-spacing:-.025em;margin:28px 0 3px}h3{margin:22px 0 5px}main p,footer p{color:var(--muted);max-width:800px;margin:0 0 12px}.tablewrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:690px;font-size:.87rem}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #e6edf2;vertical-align:middle}thead th{background:#e2ebef;color:#284154;font-size:.77rem;font-weight:750}tbody th{width:23%;font-weight:680}tbody td:nth-child(2){width:34%;color:var(--muted)}tbody tr:nth-child(even){background:#f8fafb}tbody tr:last-child>*{border-bottom:0}td input{width:6.5em;padding:3px 4px;color:var(--text);border:1px solid #c6d3dd;background:#fff;border-radius:4px;font:inherit}.num{font-variant-numeric:tabular-nums;white-space:nowrap}.gain{font-weight:750;color:var(--accent)}.small{font-size:.82rem}footer{margin-top:28px;border-top:1px solid var(--line);padding-top:12px}.no-results{margin-top:12px}[hidden]{display:none!important}
+@media(max-width:700px){.metrics{grid-template-columns:repeat(2,1fr)}header{padding-top:26px}.wrap{width:calc(100% - 24px)}}
+@media print{body{background:#fff;font-size:10pt}header{background:white;color:#000;padding:0 0 10px;border-color:#aaa}header p,header a,.eyebrow,.metric strong,.metric label,.metric span,.metric input{color:#111}.metric,.metric input{background:white;border-color:#ccc}.toolbar,nav{display:none}.wrap{width:100%}.tablewrap{overflow:visible}table{min-width:0;font-size:8pt}th,td{padding:4px 5px}tr{break-inside:avoid}h2,h3{break-after:avoid}}
+@media screen{
+  .wrap{width:min(1240px,calc(100% - 48px))}
+  header{padding:25px 0 22px;background:#10273a;border-bottom-width:3px}
+  h1{font-size:clamp(1.9rem,4vw,3.2rem);overflow-wrap:anywhere}
+  .metrics{gap:12px;margin:18px 0 14px}
+  .metric{padding:10px 14px}
+  .metric strong,.metric input{font-size:clamp(1.22rem,2.4vw,1.8rem);font-variant-numeric:tabular-nums}
+  .metric input{width:8ch;max-width:100%;margin-top:0;padding:0 3px;border-color:transparent;background:transparent}
+  .metric input:hover,.metric input:focus{border-color:#8199a8}
+  .live-line{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:8px}
+  .live-line p{margin:0}
+  #lookup{margin-bottom:12px}
+  #lookup label{flex:1}
+  button.primary{background:#12645b;color:#fff;border-color:#12645b;font-weight:650}
+  button.primary:hover:not(:disabled){background:#0b4e47}
+  button.primary:disabled{opacity:.64;cursor:default}
+  header button.primary{background:#b4edda;color:#10273a;border-color:#b4edda}
+  header button.primary:hover:not(:disabled){background:#d6faee}
+  .toolbar{gap:10px 14px;padding:12px 14px}
+  nav{padding:0 0 12px;border-bottom:1px solid var(--line);gap:8px;margin:17px 0 23px}
+  nav a{padding:5px 10px;border-radius:20px;background:#e1ebe9;text-decoration:none}
+  nav a:hover,nav a:focus-visible{background:#c9e5db}
+  main section{scroll-margin-top:12px}
+  main section>p{margin-bottom:12px}
+  h2{color:#142c3d}
+  thead th{padding-top:12px;padding-bottom:12px;background:#deeaed}
+  tbody td,tbody th{padding-top:10px;padding-bottom:10px}
+  tbody tr:nth-child(even){background:#f4f8fa}
+  tbody tr:hover{background:#e8f4f0}
+  td input:disabled{border-color:transparent;color:var(--text);background:transparent}
+  @media(max-width:680px){
+    .wrap{width:calc(100% - 24px)}
+    .toolbar input[type=search]{width:100%}
+    .toolbar label.check{flex:1 1 100%;min-height:0}
+    nav{gap:6px}
+    table{min-width:0}
+    thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    table,tbody{display:block}
+    tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line);padding:10px}
+    tbody th,tbody td,tbody td:nth-child(2){width:auto;border:0;padding:4px 8px;white-space:normal}
+    tbody th,tbody td:nth-child(2){grid-column:1 / -1}
+    tbody td:nth-child(n+3)::before{content:attr(data-label);display:block;color:var(--muted);font-size:.72rem;font-weight:700}
+  }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">League of Legends · EU West</div>
+<h1 id="account-title">EmeraldDarling#Mirka</h1>
+<p>Track progress toward Master and review solo, five-stack, and Clash challenges.</p>
+<div class="metrics">
+<div class="metric"><label for="points">Current challenge points</label><input id="points" type="number" min="0" step="1" value="23365" placeholder="—"></div>
+<div class="metric"><span>Master threshold</span><strong>24,500</strong></div>
+<div class="metric"><span>Points to Master</span><strong id="gap">1,135</strong></div>
+<div class="metric"><span>Available in the solo route</span><strong id="plan">+1,305</strong></div>
+</div>
+<div class="live-line"><button id="sync" class="primary" type="button" hidden>Refresh now</button>
+<p class="small"><span id="live-status" role="status">Saved snapshot from 12 December 2026.</span> <a id="profile-link" href="https://challenges.lol/user/EmeraldDarling/Mirka">Open live profile</a></p></div>
+</div></header>
+<main class="wrap">
+<form class="toolbar" id="lookup" hidden>
+<label for="riot-id">Find a player by Riot ID<input id="riot-id" type="search" value="EmeraldDarling#Mirka" placeholder="GameName#Tag" required></label>
+<button type="submit" class="primary">Look up player</button>
+</form>
+<div class="toolbar">
+<label for="search">Find a challenge<input id="search" type="search" placeholder="Search name or requirement"></label>
+<label class="check"><input id="unfinished" type="checkbox"> Hide point-capped challenges</label>
+<button id="backup" type="button">Export edits</button>
+<button id="restore" type="button">Import edits</button>
+<input id="importfile" type="file" accept=".json,application/json" hidden>
+</div>
+<p id="status" class="small no-results" role="status" hidden></p>
+<nav aria-label="Challenge sections"><a href="#route">Solo route</a><a href="#alternatives">More solo options</a><a href="#five">Five-player premades</a><a href="#party">Duo and party</a><a href="#clash">Clash</a><a href="#groups">Group milestones</a></nav>
+<div id="tables"></div>
+<footer class="small"><p>Progress comes from the selected public profile. The original route and milestones use <a href="https://challenges.lol/user/EmeraldDarling/Mirka">the EmeraldDarling#Mirka snapshot</a>, <a href="https://challenges.lol/challenges">the challenge catalog</a>, and <a href="https://challenges.lol/leaderboards/euw">the EUW challenge leaderboard</a>. Each challenge name links to its reference page.</p>
+<p>Points per individual tier are 5 / 10 / 15 / 25 / 40 / 60 / 100 from Iron through Master. Further ranks earn no additional points on that card. Group milestones are shown separately and excluded from the solo route estimate. Grandmaster and Challenger are displayed as point-capped.</p></footer>
+</main>
+<script>
+const tiers = ['Iron','Bronze','Silver','Gold','Platinum','Diamond','Master'];
+const weights = [5,10,15,25,40,60,100];
+// Each line contains its challenge ID, name, requirement, current count, and tier targets.
+// Leading blanks indicate tiers that the challenge skips or tiers already passed.
+const route = `103102|Get On My Level|Get early takedowns within five seconds of gaining a level advantage.|98|,,,,,60,100
+203106|One Stone|Kill two enemies with a single ability cast.|71|,,,,,43,73
+202201|Bouncer|Finish with the highest crowd-control score in the game.|228|,,,,,160,250
+101301|All Random All Champions|Earn S- or better on different champions in ARAM.|96|,,,,50,100,150
+401209|Master Mage|Reach Mastery 10 on different mages.|24|,,,18,25,45,65
+401211|Master Support|Reach Mastery 10 on different supports.|18|,,,,15,20,30
+203409|Epic Steal|Steal two epic monsters in one game.|3|,,,,,3,6
+203404|Three Buffed|As jungler, take three of the first four buff camps.|90|,,,,,60,100
+203104|TY for Leash|Steal an epic monster without using Smite.|58|,,,,,40,75
+103206|A Drake and a Hard Place|Kill opponents with help from an epic monster.|388|,,,,,225,420
+402201|Clutch Steal|Steal epic monsters.|58|,,,,,50,100
+402101|Movin' On Up|Win Ranked Solo/Duo or Ranked Flex games.|399|,,,,,300,500
+210005|KDA Player|Finish with a KDA above 3 in Ranked Solo/Duo.|287|,,,,,250,400
+101305|Active Participant|Exceed 90% kill participation in ARAM.|134|,,,,,125,250
+203301|Solo Bolo|Get solo kills.|2850|,,,,,2000,3000
+302305|Insec-urity Breach|Knock enemies into your team and get a takedown.|1564|,,,,,1000,1800
+402208|Shell Collecting|Take down Rift Heralds.|329|,,,,,300,600
+204101|Superior Supporting|Finish your support quest at least 60 seconds before the opposing support.|303|,,,,,300,600
+202101|Flame Horizon|Win after going at least 100 CS ahead of your lane opponent.|27|,,,,20,35,60
+203402|Buff Burglar|Take enemy jungle buffs.|565|,,,,360,600,1200
+203406|Target Secured|Secure epic monsters with the enemy jungler nearby.|166|,,,,98,208,328
+203304|Splitpush Strategy|Destroy side-lane turrets mostly by yourself after minute 14 without dying.|291|,,,,180,350,650
+402203|Scuttle Along Now|Kill Scuttle Crabs.|1190|,,,,750,1400,2500
+402205|Dine Out|Kill monsters in the enemy jungle.|5926|,,,,4000,8000,14000
+401104|Master Yourself|Reach Mastery 5 on different champions.|63|,,,50,75,100,150
+401107|Master the Enemy|Reach Mastery 10 on different champions.|31|,,,25,40,60,100`;
+const extras = `202205|Meat Shield|Win while taking at least 35% of the enemy champion damage your team took.|9|Platinum|10
+401207|Master Assassin|Reach Mastery 10 on different assassins.|4|Bronze|5
+401210|Master Marksman|Reach Mastery 10 on different marksmen.|8|Gold|10
+402204|Dine In|Earn CS from monsters in your jungle.|22.8k|Platinum|30000
+210002|Same Penta, Different Champ|Get pentakills on different champions.|7|Gold|10
+401212|Master Tank|Reach Mastery 10 on different tanks.|2|Bronze|3
+203408|The Most Dangerous Game|As jungler, kill the enemy jungler in their jungle before 10 minutes.|46|Diamond|70
+301101|Always On Time|Kill epic monsters within 30 seconds of spawning.|91|Platinum|150
+302201|Go Shelly Go!|Help take two turrets with one Rift Herald.|61|Platinum|105
+210001|Perfectionist|Earn S+ on different champions.|55|Diamond|100
+203405|Crab Wrangler|As jungler, take both of the initial Scuttle Crab spawns.|76|Diamond|150
+203202|Damage Sponge|Get kills in a fight while taking damage from all five enemies, then survive.|1|Gold|2
+401101|Catch 'em All|Build mastery points across 150 champions.|2351|Gold|5000
+401208|Master Fighter|Reach Mastery 10 on different fighters.|2|Bronze|5
+302404|Fashionably Late|Get takedowns after teleporting into fights with at least four champions.|131|Platinum|375
+501003|Well-Rounded Traveller|Reach milestone 15 or higher on more Eternals.|22|Master|25
+501005|Rekindle the Old Furnace|Reach level 5 on at least three Eternals in a set.|22|Master|30
+501010|Marksman Specialist|Rekindle Eternals sets for marksmen.|4|Diamond|5
+501008|Fighter Specialist|Rekindle Eternals sets for fighters.|2|Platinum|3
+501007|Assassin Specialist|Rekindle Eternals sets for assassins.|1|Gold|2
+501012|Tank Specialist|Rekindle Eternals sets for tanks.|1|Gold|2`;
+const regions = `303501|5 Under 5'|Bandle City|10
+303502|All Hands on Deck|Bilgewater|1
+303503|FOR DEMACIA|Demacia|10
+303504|Ice, Ice, Baby|Freljord|2
+303505|Everybody was Wuju Fighting|Ionia|10
+303506|Elemental, My Dear Watson|Ixtal|2
+303507|Strength Above All|Noxus|4
+303508|Calculated|Piltover|10
+303509|Spooky Scary Skeletons|Shadow Isles|0
+303510|The Sun Disc Never Sets|Shurima|0
+303511|Peak Performance|Targon|6
+303512|(Inhuman Screeching Sounds)|Void|2
+303513|Chemtech Comrades|Zaun|10`;
+const harmony = `303401|Nowhere to Hide|At least three champions with global abilities.|5
+303402|It Has "Ultimate" In the Name!|At least three champions with large area-of-effect ultimates.|74
+303403|We Protec|At least three champions who can heal or shield allies.|1
+303404|They Just... Don't... DIE!|At least three champions with a revive, immunity, or zombie ability.|2
+303405|Where'd They Go?|At least three champions with stealth.|1
+303406|We're Good Over Here|At least three long-range poke champions.|25
+303407|Summoners on the Rift|Five champions with a summon or pet.|0
+303408|Variety's Overrated|Five champions in the same class.|5
+303409|Get Over Here|At least three champions with displacement abilities.|9
+303410|It's a Trap!|At least three champions with traps.|0
+303411|I'm Helping|At least three champions who create terrain.|2
+303412|Hold That Pose|At least three champions with two or more immobilizing abilities each.|11`;
+const sameFive = `303302|Best Friends Forever|Win with the same five players.|8|1,5,12,25,65,125,250`;
+const party = `303301|Power Pair|Win ranked games with a premade party of two.|57|5,25,60,100,150,300,500
+303303|Fun with Friends|Play in a premade group of any size.|1110|5,25,75,135,250,600,1200`;
+const clash = `303201|Clash Contenders|Win individual Clash games.|42|1,4,10,20,35,75,150
+303202|Clash Champion|Win Clash brackets.|3|1,2,4,8,12,25,40
+303203|Coordinated Clash|Have Clash logos owned by the entire team.|18|1,2,3,6,12,21,30
+303204|Dream Team|Play with the same team in different Clash tournaments.|1|2,3,5,9,15,21,30
+303205|Scoreboard|Finish Clash tournaments with more wins than losses.|16|2,6,12,18,30,45,60`;
+const groups = `303400|Harmony|Points from the composition challenges.|620|Master|950
+303500|Globetrotter|Points from the regional team challenges.|700|Master|1050
+303300|Synchronicity|Points from Power Pair, Best Friends Forever and Fun with Friends.|80|Diamond|140
+303200|Clash|Points from the Clash challenges.|105|Platinum|135
+303000|Alliance|Progress in Clash, Synchronicity, Harmony and Globetrotter.|1690|Diamond|1775
+504001|Mascot Mayhem|Collect Clash team logos.|Master|Point cap reached|`;
+const sections = [
+  ['route','Solo route to Master','26 challenges with 1,305 points available at the snapshot. Next-tier gains are part of the total available, so count them once.',route,'scored'],
+  ['alternatives','More solo-eligible options','Additional unfinished challenges shown with their next verified milestone. Eternals rows require the relevant sets.',extras,'reference'],
+  ['five','Five-player premades','Globetrotter wins require a full five-stack of champions from the same region. Harmony wins use the team compositions below.',null,'scored'],
+  ['party','Duo and other party challenges','These progress with fewer than five players.',party,'scored'],
+  ['clash','Clash challenges','These accumulate through Clash tournaments.',clash,'scored'],
+  ['groups','Group milestones and Clash collection','Counters update when the public profile shows them.',groups,'reference']
+];
+const format = new Intl.NumberFormat('en-GB');
+const storageKey = 'lol-challenges-euw-emerald-darling-mirka-v1';
+const parse = data => data.split('\n').map(line => line.split('|'));
+const fullRows = new Map();
+const references = new Map();
+const status = document.querySelector('#status');
+const points = document.querySelector('#points');
+const sectionsElement = document.querySelector('#tables');
+let edits = {values:{}};
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (saved && typeof saved.values === 'object' && saved.values) edits = saved;
+} catch {}
+const isCount = number => Number.isSafeInteger(number) && number >= 0;
+const display = value => format.format(value);
+if (isCount(edits.points)) points.value = edits.points;
+function element(tag, value) {
+  const node = document.createElement(tag);
+  if (value !== undefined) node.textContent = value;
+  return node;
+}
+function pointTier(targets, value) {
+  return targets.findLastIndex(target => target !== null && value >= target);
+}
+function addTable(parent, title, sourceRows, scored) {
+  const frame = element('div');
+  frame.className = 'tablewrap';
+  frame.tabIndex = 0;
+  frame.setAttribute('role','region');
+  frame.setAttribute('aria-label',title);
+  const table = element('table');
+  const labels = scored ? ['Challenge','Requirement','Progress','Next tier','Master target','Points left'] :
+    ['Challenge','Requirement','Snapshot','Next tier','Target'];
+  const heading = table.createTHead().insertRow();
+  for (const label of labels) {
+    const column = element('th',label);
+    column.scope = 'col';
+    heading.append(column);
+  }
+  const body = table.createTBody();
+  for (const [id,name,requirement,current,target,referenceTarget] of sourceRows) {
+    const row = body.insertRow();
+    const nameCell = element('th');
+    nameCell.scope = 'row';
+    const link = element('a',name);
+    link.href = 'https://challenges.lol/challenge/' + id;
+    nameCell.append(link);
+    row.append(nameCell,element('td',requirement));
+    if (scored) {
+      const input = element('input');
+      input.type = 'number';
+      input.placeholder = '—';
+      input.min = current;
+      input.step = '1';
+      input.value = isCount(edits.values[id]) && edits.values[id] >= +current ? edits.values[id] : current;
+      input.setAttribute('aria-label',name + ' progress');
+      const cell = row.insertCell();
+      cell.append(input);
+      const next = row.insertCell();
+      const master = row.insertCell();
+      const remaining = row.insertCell();
+      const targets = target.split(',').map(value => value ? +value : null);
+      master.textContent = display(targets[6]);
+      master.className = 'num';
+      next.className = 'num';
+      remaining.className = 'num gain';
+      const record = {row,input,next,remaining,targets,base:+current,section:parent.id};
+      fullRows.set(id,record);
+      input.addEventListener('change', () => {
+        const value = input.valueAsNumber;
+        if (isCount(value) && value >= record.base) edits.values[id] = value;
+        else input.value = edits.values[id] ?? record.base;
+        persist();
+        update();
+      });
+    } else {
+      const progressCell = row.insertCell();
+      const tierCell = row.insertCell();
+      const targetCell = row.insertCell();
+      progressCell.textContent = isCount(+current) ? display(+current) : current;
+      tierCell.textContent = target;
+      targetCell.textContent = referenceTarget ? display(+referenceTarget) : '—';
+      references.set(id,{progressCell,tierCell,targetCell});
+    }
+    [...row.cells].forEach((cell,index)=>cell.dataset.label=labels[index]);
+  }
+  frame.append(table);
+  parent.append(frame);
+}
+for (const [id,title,description,data,type] of sections) {
+  const section = element('section');
+  section.id = id;
+  section.append(element('h2',title),element('p',description));
+  if (id === 'five') {
+    const fiveTables = [
+      ['Globetrotter · 13 regions',parse(regions).map(([rowId,name,region,n])=>[rowId,name,'Win with five champions from '+region+'.',n,',,,1,3,6,10'])],
+      ['Harmony · 12 compositions',parse(harmony).map(row=>[...row,',,,1,3,5,8'])],
+      ['Same five players',parse(sameFive)]
+    ];
+    for (const [subtitle,rows] of fiveTables) {
+      section.append(element('h3',subtitle));
+      addTable(section,subtitle,rows,true);
+    }
+  } else addTable(section,title,parse(data),type === 'scored');
+  sectionsElement.append(section);
+}
+function setStatus(message) {
+  status.hidden = !message;
+  status.textContent = message;
+}
+function persist() {
+  try { localStorage.setItem(storageKey,JSON.stringify(edits)); }
+  catch { setStatus('Local storage is unavailable. Use Export edits to keep your progress.'); }
+}
+function update() {
+  let routePoints = 0;
+  let routeCompleteData = true;
+  for (const {row,input,next,remaining,targets,section} of fullRows.values()) {
+    const value = input.valueAsNumber;
+    if (!isCount(value)) {
+      if (section === 'route') routeCompleteData = false;
+      next.textContent = '—';
+      remaining.textContent = '—';
+      row.dataset.complete = 'false';
+      continue;
+    }
+    const level = pointTier(targets,value);
+    const left = 100 - (weights[level] ?? 0);
+    const nextLevel = targets.findIndex((target,index)=>target !== null && index > level);
+    next.textContent = nextLevel < 0 ? 'Point cap reached' : tiers[nextLevel]+' '+display(targets[nextLevel])+' (+'+(weights[nextLevel]-(weights[level] ?? 0))+')';
+    remaining.textContent = left ? '+'+display(left) : '0';
+    row.dataset.complete = String(!left);
+    if (section === 'route') routePoints += left;
+  }
+  document.querySelector('#plan').textContent = routeCompleteData ? '+'+display(routePoints) : '—';
+  document.querySelector('#gap').textContent = isCount(points.valueAsNumber) ? display(Math.max(0,24500-points.valueAsNumber)) : '—';
+  filter();
+}
+const search = document.querySelector('#search');
+const unfinished = document.querySelector('#unfinished');
+function filter() {
+  const query = search.value.trim().toLowerCase();
+  for (const section of sectionsElement.querySelectorAll('section')) {
+    let visible = 0;
+    for (const row of section.querySelectorAll('tbody tr')) {
+      row.hidden = !row.textContent.toLowerCase().includes(query) ||
+        (unfinished.checked && (row.dataset.complete === 'true' || row.textContent.includes('Point cap reached')));
+      if (!row.hidden) visible++;
+    }
+    section.hidden = !visible;
+  }
+  document.querySelector('#empty').hidden = [...sectionsElement.children].some(section=>!section.hidden);
+}
+const empty = element('p','No challenges match these filters.');
+empty.id = 'empty';
+sectionsElement.after(empty);
+search.addEventListener('input',filter);
+unfinished.addEventListener('change',filter);
+points.addEventListener('change', () => {
+  if (isCount(points.valueAsNumber)) edits.points = points.valueAsNumber;
+  else points.value = edits.points ?? 23365;
+  persist();
+  update();
+});
+document.querySelector('#backup').addEventListener('click', () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify({tracker:storageKey,...edits},null,2)],{type:'application/json'}));
+  const link = element('a');
+  link.href = url;
+  link.download = 'EmeraldDarling-Challenge-Edits.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+const importer = document.querySelector('#importfile');
+document.querySelector('#restore').addEventListener('click',()=>importer.click());
+importer.addEventListener('change',async () => {
+  const file = importer.files[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (data.tracker !== storageKey || !data.values || typeof data.values !== 'object') throw new Error();
+    const values = {};
+    for (const [id,record] of fullRows) {
+      const value = data.values[id];
+      if (isCount(value) && value >= record.base) values[id] = value;
+      record.input.value = values[id] ?? record.base;
+    }
+    edits = {values};
+    if (isCount(data.points)) edits.points = data.points;
+    points.value = edits.points ?? 23365;
+    setStatus('Saved edits imported.');
+    persist();
+    update();
+  } catch { setStatus('Choose an edits file exported from this challenge tracker.'); }
+  importer.value = '';
+});
+update();
+
+const syncButton = document.querySelector('#sync');
+const liveStatus = document.querySelector('#live-status');
+let appliedAt;
+let reading = false;
+let unlock;
+const originalAccount = 'EmeraldDarling#Mirka';
+let account = originalAccount;
+const isOriginal = () => account.toLowerCase() === originalAccount.toLowerCase();
+const defaultReferences = new Map([...references].map(([id,cells]) =>
+  [id,[cells.progressCell.textContent,cells.tierCell.textContent,cells.targetCell.textContent]]));
+
+function resetAccount(next) {
+  account = next;
+  appliedAt = undefined;
+  document.querySelector('#account-title').textContent = account;
+  document.querySelector('#profile-link').href = 'https://challenges.lol/user/'+account.split('#').map(encodeURIComponent).join('/');
+  document.querySelector('#route > p').textContent = isOriginal()
+    ? '26 challenges with 1,305 points available at the snapshot. Next-tier gains are part of the total available.'
+    : 'These are the challenges used for the original solo route. A blank counter means the public profile did not provide a value.';
+  points.disabled = !isOriginal();
+  points.value = isOriginal() ? (edits.points ?? 23365) : '';
+  for (const [id,record] of fullRows) {
+    record.input.disabled = !isOriginal();
+    record.input.value = isOriginal() ? (edits.values[id] ?? record.base) : '';
+    record.input.min = isOriginal() ? record.base : 0;
+    record.input.removeAttribute('title');
+  }
+  for (const [id,cells] of references) {
+    const [progress,tier,target] = isOriginal() ? defaultReferences.get(id) : ['—','—','—'];
+    cells.progressCell.textContent = progress;
+    cells.tierCell.textContent = tier;
+    cells.targetCell.textContent = target;
+  }
+  document.querySelector('#backup').hidden = !isOriginal();
+  document.querySelector('#restore').hidden = !isOriginal();
+  update();
+}
+
+function useSnapshot(snapshot) {
+  const normalize = value => value.replace(/[‘’]/g,"'");
+  const counts = {...snapshot.records};
+  for (const [source,table] of [['Harmony',harmony],['Globetrotter',regions]]) {
+    for (const [id,name,region] of parse(table)) {
+      const value = snapshot.tables?.[source]?.[normalize(source === 'Harmony' ? name : region)];
+      if (value !== undefined) counts[id] = {value};
+    }
+  }
+  points.value = snapshot.points;
+  for (const [id,live] of Object.entries(counts)) {
+    const record = fullRows.get(id);
+    if (record) {
+      const reported = live.value === undefined ? NaN : Number(live.value.replaceAll(',',''));
+      record.input.removeAttribute('title');
+      if (isCount(reported)) {
+        record.input.value = reported;
+      } else if (live.capped) {
+        const minimum = record.targets[6];
+        record.input.value = Math.max(record.input.valueAsNumber || 0,minimum);
+        record.input.title = 'The site shows Master or above. This is at least the displayed count.';
+      }
+    }
+    const reference = references.get(id);
+    if (reference && live.value) {
+      reference.progressCell.textContent = live.value;
+      reference.tierCell.textContent = live.tier ?? '—';
+      reference.targetCell.textContent = live.target ?? '—';
+    } else if (reference && live.capped) {
+      reference.progressCell.textContent = 'Master or above';
+      reference.tierCell.textContent = 'Point cap reached';
+      reference.targetCell.textContent = '—';
+    }
+  }
+  appliedAt = snapshot.updatedAt;
+  update();
+}
+
+async function sync(manual = false) {
+  if (reading || (!manual && document.hidden)) return;
+  const requested = account;
+  reading = true;
+  syncButton.disabled = true;
+  clearTimeout(unlock);
+  try {
+    const response = await fetch('/live?riotId='+encodeURIComponent(requested),
+      {method:manual ? 'POST' : 'GET',headers:{'X-Dashboard':'1'}});
+    if (!response.ok) throw new Error();
+    const state = await response.json();
+    if (account !== requested) return;
+    if (state.snapshot && appliedAt !== state.snapshot.updatedAt) useSnapshot(state.snapshot);
+    const checked = appliedAt ? ' Last successful check at '+new Date(appliedAt).toLocaleTimeString()+'.' : '';
+    if (state.refreshing) liveStatus.textContent = 'Refreshing from challenges.lol…'+checked;
+    else if (state.error) liveStatus.textContent = state.error+checked;
+    else liveStatus.textContent = 'Syncing from challenges.lol every 10 minutes.'+checked;
+    unlock = setTimeout(()=> { syncButton.disabled = false; },Math.max(0,state.nextManualAt-Date.now()));
+  } catch {
+    if (account === requested) liveStatus.textContent = 'Local sync is unavailable. Showing the last available progress.';
+    syncButton.disabled = false;
+  } finally {
+    reading = false;
+    if (account !== requested) sync();
+  }
+}
+
+if (location.origin === 'http://127.0.0.1:8765') {
+  const lookup = document.querySelector('#lookup');
+  const riotInput = document.querySelector('#riot-id');
+  lookup.hidden = false;
+  lookup.addEventListener('submit', event => {
+    event.preventDefault();
+    const next = riotInput.value.trim();
+    if (!/^[^#\p{C}]{1,32}#[\p{L}\p{N}]{2,8}$/u.test(next)) {
+      setStatus('Enter a Riot ID including its tag, for example EmeraldDarling#Mirka.');
+      return;
+    }
+    setStatus('');
+    if (next !== account) resetAccount(next);
+    liveStatus.textContent = 'Looking up '+next+'…';
+    sync();
+  });
+  syncButton.hidden = false;
+  syncButton.addEventListener('click',()=>sync(true));
+  document.addEventListener('visibilitychange',()=>sync());
+  sync();
+  setInterval(sync,5000);
+}
+</script>
+</body>
+</html>
