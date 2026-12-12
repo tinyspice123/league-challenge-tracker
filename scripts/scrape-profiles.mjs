@@ -6,13 +6,23 @@ const profiles = JSON.parse(await readFile('profiles.json', 'utf8'));
 if (!Array.isArray(profiles) || profiles.length === 0) {
   throw new Error('profiles.json must contain at least one profile.');
 }
+const accounts = profiles.map(profile => {
+  if (!profile || typeof profile.slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(profile.slug)) {
+    throw new Error(`Invalid profile slug: ${profile?.slug ?? '(missing)'}`);
+  }
+  const account = parseRiotId(profile.riotId);
+  if (!account) throw new Error(`Invalid Riot ID in profiles.json: ${profile.riotId}`);
+  return account;
+});
+if (new Set(profiles.map(profile => profile.slug)).size !== profiles.length) {
+  throw new Error('Duplicate profile slug in profiles.json.');
+}
 const browser = await chromium.launch({ headless: true });
 
 try {
   await mkdir('data/profiles', { recursive: true });
-  for (const profile of profiles) {
-    const account = parseRiotId(profile.riotId);
-    if (!account) throw new Error(`Invalid Riot ID in profiles.json: ${profile.riotId}`);
+  for (const [index, profile] of profiles.entries()) {
+    const account = accounts[index];
     const page = await browser.newPage();
     const address = `https://challenges.lol/user/${encodeURIComponent(account.gameName)}/${encodeURIComponent(account.tagLine)}`;
     try {
@@ -33,8 +43,8 @@ try {
           if (!id) continue;
           const next = text.match(/([\d.,]+[kmb]?)\s*\/\s*([\d.,]+[kmb]?)\s+to\s+(\w+)$/i);
           if (next) records[id] = { value: next[1], tier: next[3] };
-          else if (/^(Master|Grandmaster|Challenger)\s*[·Â·]\s*top tier$/i.test(text)) {
-            records[id] = { value: '0', tier: text.split(/[·Â·]/)[0].trim(), capped: true };
+          else if (/^(Master|Grandmaster|Challenger)\s*(?:\u00b7|\u00c2\u00b7)\s*top tier$/iu.test(text)) {
+            records[id] = { value: '0', tier: text.split(/\u00c2?\u00b7/u)[0].trim(), capped: true };
           }
         }
         if (Object.keys(records).length < 20) throw new Error('Challenge rows were not found.');

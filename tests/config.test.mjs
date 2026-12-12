@@ -5,6 +5,8 @@ import { makeSnapshot, parseRiotId } from '../scripts/lib.mjs';
 
 test('tracked profiles contain the two expected EUW Riot IDs', async () => {
   const profiles = JSON.parse(await readFile('profiles.json', 'utf8'));
+  assert.equal(new Set(profiles.map(profile => profile.slug)).size, profiles.length);
+  assert.ok(profiles.every(profile => /^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(profile.slug)));
   assert.deepEqual(profiles.map(profile => profile.riotId), [
     'DahidDarling#Dahid',
     'EmeraldDarling#Mirka'
