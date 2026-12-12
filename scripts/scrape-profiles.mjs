@@ -3,6 +3,9 @@ import { chromium } from 'playwright';
 import { makeSnapshot, parseRiotId } from './lib.mjs';
 
 const profiles = JSON.parse(await readFile('profiles.json', 'utf8'));
+if (!Array.isArray(profiles) || profiles.length === 0) {
+  throw new Error('profiles.json must contain at least one profile.');
+}
 const browser = await chromium.launch({ headless: true });
 
 try {
@@ -38,6 +41,12 @@ try {
         return { points: Number(rawPoints), records, tables: {} };
       });
       const output = makeSnapshot(account, extracted);
+      if (!Number.isSafeInteger(output.points) || output.points < 0) {
+        throw new Error(`Invalid challenge points for ${profile.label}.`);
+      }
+      if (Object.keys(output.records).length < 20) {
+        throw new Error(`Snapshot for ${profile.label} contains too few challenge records.`);
+      }
       await writeFile(`data/profiles/${profile.slug}.json`, JSON.stringify(output, null, 2) + '\n');
       console.log(`Updated ${profile.label}: ${output.points} points, ${Object.keys(output.records).length} challenges`);
     } finally {

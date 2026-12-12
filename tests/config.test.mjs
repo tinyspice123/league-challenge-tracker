@@ -17,6 +17,10 @@ test('Riot IDs are split into game name and tag', () => {
     gameName: 'EmeraldDarling', tagLine: 'Mirka'
   });
   assert.equal(parseRiotId('missing-tag'), null);
+  assert.equal(parseRiotId('#tag'), null);
+  assert.equal(parseRiotId('name#'), null);
+  assert.equal(parseRiotId('name#tag\u0000'), null);
+  assert.equal(parseRiotId('a'.repeat(33) + '#tag'), null);
 });
 
 test('challenge API data becomes a dashboard snapshot', () => {
@@ -31,4 +35,25 @@ test('challenge API data becomes a dashboard snapshot', () => {
   assert.equal(snapshot.points, 1234);
   assert.deepEqual(snapshot.records['101'], { value: '7', tier: 'Gold' });
   assert.deepEqual(snapshot.records['102'], { value: '9', tier: null });
+});
+
+test('scraped records are preserved in the dashboard snapshot', () => {
+  const snapshot = makeSnapshot(
+    { gameName: 'Test', tagLine: 'EUW' },
+    {
+      points: 987,
+      records: {
+        201: { value: '1.2k', tier: 'Gold' },
+        202: { value: '0', tier: 'Master', capped: true, target: '100' }
+      },
+      tables: { Harmony: { Alpha: 4 } }
+    }
+  );
+  assert.equal(snapshot.points, 987);
+  assert.deepEqual(snapshot.records['201'], { value: '1.2k', tier: 'Gold' });
+  assert.deepEqual(snapshot.records['202'], {
+    value: '0', tier: 'Master', capped: true, target: '100'
+  });
+  assert.deepEqual(snapshot.tables, { Harmony: { Alpha: 4 } });
+  assert.equal(snapshot.source, 'challenges.lol');
 });

@@ -9,19 +9,25 @@ export function parseRiotId(value) {
 }
 
 export function makeSnapshot(account, player, updatedAt = new Date().toISOString()) {
-  const records = Object.fromEntries((player.challenges ?? []).flatMap(challenge => {
+  const sourceRecords = player.records
+    ? Object.entries(player.records).map(([challengeId, record]) => ({ challengeId, ...record }))
+    : (player.challenges ?? []);
+  const records = Object.fromEntries(sourceRecords.flatMap(challenge => {
     if (challenge?.challengeId === undefined || challenge?.value === undefined) return [];
-    return [[String(challenge.challengeId), {
+    const record = {
       value: String(challenge.value),
-      tier: challenge.level ?? null
-    }]];
+      tier: challenge.tier ?? challenge.level ?? null
+    };
+    if (challenge.capped === true) record.capped = true;
+    if (challenge.target !== undefined) record.target = String(challenge.target);
+    return [[String(challenge.challengeId), record]];
   }));
   return {
     updatedAt,
-    points: Number(player.totalChallengePoints ?? 0),
+    points: Number(player.totalChallengePoints ?? player.points ?? 0),
     records,
-    tables: {},
-    source: 'riot-api',
+    tables: player.tables ?? {},
+    source: 'challenges.lol',
     account: { gameName: account.gameName, tagLine: account.tagLine }
   };
 }
