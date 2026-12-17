@@ -34,7 +34,7 @@ try {
         .map(element => element.parentElement.outerHTML.slice(0, 6000)),
       scripts: [...document.querySelectorAll('script:not([src])')]
         .map(element => element.textContent).filter(text => /points|challenge|tooltip/i.test(text)).map(text => text.slice(0, 15000))
-    }))));
+    })));
   } catch (error) { console.log('League of Challenges inspection:', error.message); }
   await page.close();
 } finally {
