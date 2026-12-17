@@ -19,14 +19,14 @@ if (new Set(profiles.map(profile => profile.slug)).size !== profiles.length) {
 }
 const browser = await chromium.launch({ headless: true });
 
-try {
-  await mkdir('data/profiles', { recursive: true });
-  for (const [index, profile] of profiles.entries()) {
-    const account = accounts[index];
-    const page = await browser.newPage();
-    const address = `https://challenges.lol/user/${encodeURIComponent(account.gameName)}/${encodeURIComponent(account.tagLine)}`;
+async function loadProfile(page, address) {
+  let lastError;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
-      await page.goto(address, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      const response = await page.goto(address, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      if (response && response.status() >= 500) {
+        throw new Error(`Challenges.lol returned HTTP ${response.status()}.`);
+      }
       const recalculate = page.getByRole('button', { name: /^Recalculate$/i });
       try {
         await recalculate.waitFor({ state: 'visible', timeout: 5000 });
@@ -41,6 +41,25 @@ try {
         const challengeRows = document.querySelectorAll('#profile-sections-panel a[href*="/challenge/"]');
         return /^\d+$/.test(rawPoints ?? '') && challengeRows.length >= 20;
       }, { timeout: 30000 });
+      return;
+    } catch (error) {
+      lastError = error;
+      if (attempt < 3) await page.waitForTimeout(attempt * 5000);
+    }
+  }
+  throw new Error(`Unable to load profile after 3 attempts: ${lastError?.message ?? 'unknown error'}`, {
+    cause: lastError
+  });
+}
+
+try {
+  await mkdir('data/profiles', { recursive: true });
+  for (const [index, profile] of profiles.entries()) {
+    const account = accounts[index];
+    const page = await browser.newPage();
+    const address = `https://challenges.lol/user/${encodeURIComponent(account.gameName)}/${encodeURIComponent(account.tagLine)}`;
+    try {
+      await loadProfile(page, address);
       const extracted = await page.evaluate(() => {
         const total = [...document.querySelectorAll('dl dt')].find(label =>
           label.textContent.trim().toLowerCase() === 'points');
