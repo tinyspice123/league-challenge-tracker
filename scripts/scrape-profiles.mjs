@@ -28,9 +28,19 @@ try {
     try {
       await page.goto(address, { waitUntil: 'domcontentloaded', timeout: 60000 });
       const recalculate = page.getByRole('button', { name: /^Recalculate$/i });
-      await recalculate.waitFor({ state: 'visible', timeout: 20000 });
-      await recalculate.click();
-      await page.getByText(/Counted just now/i).waitFor({ state: 'visible', timeout: 30000 });
+      try {
+        await recalculate.waitFor({ state: 'visible', timeout: 5000 });
+        await recalculate.click();
+      } catch {
+        // Some profile pages now calculate automatically and do not render this button.
+      }
+      await page.waitForFunction(() => {
+        const total = [...document.querySelectorAll('dl dt')].find(label =>
+          label.textContent.trim().toLowerCase() === 'points');
+        const rawPoints = total?.nextElementSibling?.textContent.trim().replaceAll(',', '');
+        const challengeRows = document.querySelectorAll('#profile-sections-panel a[href*="/challenge/"]');
+        return /^\d+$/.test(rawPoints ?? '') && challengeRows.length >= 20;
+      }, { timeout: 30000 });
       const extracted = await page.evaluate(() => {
         const total = [...document.querySelectorAll('dl dt')].find(label =>
           label.textContent.trim().toLowerCase() === 'points');
