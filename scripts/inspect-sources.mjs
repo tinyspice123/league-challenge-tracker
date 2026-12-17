@@ -7,7 +7,7 @@ const profile = JSON.parse(await readFile('profiles.json', 'utf8'))[0];
 const account = parseRiotId(profile.riotId);
 const browser = await chromium.launch({ headless: true });
 try {
-  const url = `https://challenges.darkintaqt.com/api/edge/user/euw1/${encodeURIComponent(profile.riotId)}`;
+  const url = `https://challenges.darkintaqt.com/api/edge/user/euw1/${encodeURIComponent(account.gameName + '-' + account.tagLine)}`;
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(45000) });
     console.log('DarkIntaqt active API HTTP', response.status);
@@ -28,6 +28,13 @@ try {
     console.log('League of Challenges markup', await page.locator('body').evaluate(body =>
       JSON.stringify([...body.querySelectorAll('table, [data-id], [data-challenge-id], script[src]')]
         .slice(0, 10).map(element => element.outerHTML.slice(0, 5000)))));
+    console.log('Profile structure', await page.evaluate(() => JSON.stringify({
+      headings: [...document.querySelectorAll('h1,h2')].map(element => element.parentElement.outerHTML.slice(0, 5000)),
+      cards: [...document.querySelectorAll('a[href*="challenge.php"]')].slice(0, 4)
+        .map(element => element.parentElement.outerHTML.slice(0, 6000)),
+      scripts: [...document.querySelectorAll('script:not([src])')]
+        .map(element => element.textContent).filter(text => /points|challenge|tooltip/i.test(text)).map(text => text.slice(0, 15000))
+    }))));
   } catch (error) { console.log('League of Challenges inspection:', error.message); }
   await page.close();
 } finally {
