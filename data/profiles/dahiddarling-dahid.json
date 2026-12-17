@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-17T22:05:42.817Z",
+  "updatedAt": "2026-12-17T22:20:36.739Z",
   "points": 10615,
   "records": {
     "0": {
-      "value": "10760",
+      "value": "10795",
       "tier": "Platinum"
     },
     "1": {
-      "value": "1465",
+      "value": "1500",
       "tier": "Platinum"
     },
     "2": {
@@ -27,27 +27,27 @@
       "tier": "Diamond"
     },
     "101000": {
-      "value": "885",
+      "value": "920",
       "tier": "Platinum"
     },
     "101100": {
-      "value": "325",
-      "tier": "Platinum"
+      "value": "340",
+      "tier": "Diamond"
     },
     "101101": {
-      "value": "133",
+      "value": "134",
       "tier": "Master"
     },
     "101103": {
-      "value": "4",
-      "tier": "Gold"
+      "value": "5",
+      "tier": "Platinum"
     },
     "101104": {
       "value": "56",
       "tier": "Platinum"
     },
     "101105": {
-      "value": "1093",
+      "value": "1107",
       "tier": "Platinum"
     },
     "101106": {
@@ -55,7 +55,7 @@
       "tier": "Platinum"
     },
     "101107": {
-      "value": "13902",
+      "value": "13952",
       "tier": "Platinum"
     },
     "101108": {
@@ -67,23 +67,23 @@
       "tier": "Platinum"
     },
     "101201": {
-      "value": "14815",
+      "value": "14922",
       "tier": "Gold"
     },
     "101202": {
-      "value": "26587",
+      "value": "26643",
       "tier": "Platinum"
     },
     "101203": {
-      "value": "2179",
+      "value": "2189",
       "tier": "Diamond"
     },
     "101204": {
-      "value": "13553",
+      "value": "13597",
       "tier": "Gold"
     },
     "101205": {
-      "value": "5",
+      "value": "6",
       "tier": "Gold"
     },
     "101206": {
@@ -96,11 +96,11 @@
       "tier": "Platinum"
     },
     "101301": {
-      "value": "43",
+      "value": "44",
       "tier": "Gold"
     },
     "101302": {
-      "value": "65",
+      "value": "66",
       "tier": "Diamond"
     },
     "101303": {
@@ -116,7 +116,7 @@
       "tier": "Iron"
     },
     "101307": {
-      "value": "187",
+      "value": "188",
       "tier": "Platinum"
     },
     "103000": {
@@ -761,7 +761,7 @@
       "tier": "Bronze"
     },
     "401102": {
-      "value": "2664400",
+      "value": "2665664",
       "tier": "Diamond"
     },
     "401103": {
@@ -1033,7 +1033,7 @@
       "tier": "Platinum"
     },
     "502001": {
-      "value": "54",
+      "value": "55",
       "tier": "Platinum"
     },
     "502002": {
