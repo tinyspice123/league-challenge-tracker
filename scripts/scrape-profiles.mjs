@@ -88,6 +88,13 @@ try {
       }
       await writeFile(`data/profiles/${profile.slug}.json`, JSON.stringify(output, null, 2) + '\n');
       console.log(`Updated ${profile.label}: ${output.points} points, ${Object.keys(output.records).length} challenges`);
+    } catch (error) {
+      const sourceError = error?.cause?.message ?? error?.message ?? '';
+      if (/Challenges\.lol returned HTTP 5\d\d\./u.test(sourceError)) {
+        console.warn(`Skipped ${profile.label}: Challenges.lol is unavailable; keeping the existing snapshot.`);
+        continue;
+      }
+      throw error;
     } finally {
       await page.close();
     }
