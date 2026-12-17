@@ -13,7 +13,9 @@ A GitHub Pages dashboard for two fixed League of Legends challenge profiles, ref
 
 Enable GitHub Pages using **GitHub Actions** in the repository's Pages settings. The deployment workflow publishes the repository on every push to `master`. The refresh workflow opens each public Challenges.lol profile in headless Chromium and writes snapshots to `data/profiles/`. No Riot API key or repository secret is required.
 
-The refresh workflow runs every six hours and can also be started manually from the **Actions** tab. The Pages deployment runs after pushes to `master` and can also be started manually.
+The refresh workflow runs every six hours and can also be started manually from the **Actions** tab. For each profile it tries Challenges.lol first, then the public Challenges.GG endpoint used by DarkIntaqt's tracker if loading or parsing fails. No credentials are needed. Fallback responses must match the requested Riot ID and contain valid points and at least 20 unique challenge records. Snapshots identify the source used; the dashboard shows that source and links to its profile.
+
+If both services have a temporary outage, the existing snapshot and timestamp are kept. Invalid responses remain visible as workflow failures if neither source succeeds. A successful workflow can therefore mean either fresh data or safely retained old data; check the per-profile log lines. The Pages deployment also runs after successful refresh workflows.
 
 ## Test before committing
 
@@ -43,6 +45,6 @@ Choose either tracked profile from the selector. The dashboard loads its latest 
 
 ## Limitations
 
-- Profiles must be public and available on Challenges.lol.
+- Profiles must be public and available on at least one supported source.
 - Data is only as current as the last successful workflow run.
-- The scraper depends on the public Challenges.lol page structure and may need updates if that site's UI changes.
+- The sources depend on public Challenges.lol markup and the public Challenges.GG response format; either may change. The fallback endpoint is confirmed from the tracker frontend source at https://github.com/DarkIntaqt/challenges/blob/main/app/utils/endpoints/getChallenges.ts.

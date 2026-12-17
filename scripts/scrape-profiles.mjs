@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { makeSnapshot, parseRiotId } from './lib.mjs';
+import { fetchFallback, firstAvailable } from './sources.mjs';
 
 const profiles = JSON.parse(await readFile('profiles.json', 'utf8'));
 if (!Array.isArray(profiles) || profiles.length === 0) {
@@ -40,7 +41,7 @@ async function loadProfile(page, address) {
         const rawPoints = total?.nextElementSibling?.textContent.trim().replaceAll(',', '');
         const challengeRows = document.querySelectorAll('#profile-sections-panel a[href*="/challenge/"]');
         return /^\d+$/.test(rawPoints ?? '') && challengeRows.length >= 20;
-      }, { timeout: 30000 });
+      }, null, { timeout: 30000 });
       return;
     } catch (error) {
       lastError = error;
@@ -73,8 +74,10 @@ try {
     const page = await browser.newPage();
     const address = `https://challenges.lol/user/${encodeURIComponent(account.gameName)}/${encodeURIComponent(account.tagLine)}`;
     try {
-      await loadProfile(page, address);
-      const extracted = await page.evaluate(() => {
+      const extracted = await firstAvailable([
+        { name: 'challenges.lol', load: async () => {
+          await loadProfile(page, address);
+          return page.evaluate(() => {
         const total = [...document.querySelectorAll('dl dt')].find(label =>
           label.textContent.trim().toLowerCase() === 'points');
         const rawPoints = total?.nextElementSibling?.textContent.trim().replaceAll(',', '');
@@ -92,7 +95,10 @@ try {
         }
         if (Object.keys(records).length < 20) throw new Error('Challenge rows were not found.');
         return { points: Number(rawPoints), records, tables: {} };
-      });
+          });
+        } },
+        { name: 'challenges.gg', load: () => fetchFallback(account) }
+      ]);
       const output = makeSnapshot(account, extracted);
       if (!Number.isSafeInteger(output.points) || output.points < 0) {
         throw new Error(`Invalid challenge points for ${profile.label}.`);
@@ -101,10 +107,13 @@ try {
         throw new Error(`Snapshot for ${profile.label} contains too few challenge records.`);
       }
       await writeFile(`data/profiles/${profile.slug}.json`, JSON.stringify(output, null, 2) + '\n');
-      console.log(`Updated ${profile.label}: ${output.points} points, ${Object.keys(output.records).length} challenges`);
+      console.log(`Updated ${profile.label} from ${output.source}: ${output.points} points, ${Object.keys(output.records).length} challenges`);
     } catch (error) {
-      if (isTransientSourceError(error)) {
-        console.warn(`Skipped ${profile.label}: Challenges.lol is unavailable; keeping the existing snapshot.`);
+      const failures = error instanceof AggregateError ? error.errors : [error];
+      if (failures.every(failure => isTransientSourceError(failure) ||
+          /Challenges\.GG returned HTTP (?:5\d\d|429)\./u.test(failure.message) ||
+          ['TimeoutError', 'AbortError'].includes(failure.name) || failure.message === 'fetch failed')) {
+        console.warn(`Skipped ${profile.label}: all sources are unavailable; keeping the existing snapshot.`);
         continue;
       }
       throw error;
