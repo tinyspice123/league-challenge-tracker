@@ -38,6 +38,65 @@ export async function fetchFallback(account, request = fetch) {
   return normalizeFallback(account, await response.json());
 }
 
+export function normalizeLeagueProfile(account, data, previous) {
+  if (data.riotId?.toLowerCase() !== `${account.gameName}#${account.tagLine}`.toLowerCase() || data.region !== 'EU West') {
+    throw new Error('League of Challenges returned a different account or region.');
+  }
+  if (!Number.isSafeInteger(previous?.points) || previous.points < 0 ||
+      !Number.isFinite(Date.parse(previous.pointsUpdatedAt ?? previous.updatedAt)) ||
+      previous.account?.gameName?.toLowerCase() !== account.gameName.toLowerCase() ||
+      previous.account?.tagLine?.toLowerCase() !== account.tagLine.toLowerCase()) {
+    throw new Error('A verified previous total is required for the limited fallback.');
+  }
+  const records = {};
+  for (const card of data.cards ?? []) {
+    if (!/^\d+$/u.test(card.id ?? '') ||
+        !/^(none|unranked|iron|bronze|silver|gold|platinum|diamond|master|grandmaster|challenger)$/iu.test(card.tier ?? '')) {
+      throw new Error('League of Challenges returned an invalid challenge card.');
+    }
+    const tier = card.tier[0].toUpperCase() + card.tier.slice(1).toLowerCase();
+    let record;
+    if (card.maxed) {
+      if (!/^(Master|Grandmaster|Challenger)$/u.test(tier)) throw new Error('Unknown maxed challenge tier.');
+      // The completed-card progress bar uses a generic 100/100, not an actual count.
+      record = { value: 'Master+', tier, capped: true };
+    } else {
+      if (!/^\d+(?:\.\d+)?$/u.test(card.value ?? '') || !Number.isFinite(Number(card.value))) {
+        throw new Error('League of Challenges returned an invalid progress count.');
+      }
+      record = { value: card.value, tier };
+    }
+    if (records[card.id] && JSON.stringify(records[card.id]) !== JSON.stringify(record)) {
+      throw new Error('League of Challenges returned conflicting duplicate cards.');
+    }
+    records[card.id] = record;
+  }
+  if (Object.keys(records).length < 20) throw new Error('League of Challenges returned too few challenge cards.');
+  return {
+    points: previous.points, pointsUpdatedAt: previous.pointsUpdatedAt ?? previous.updatedAt,
+    records, tables: {}, source: 'leagueofchallenges.com'
+  };
+}
+
+export async function scrapeLeagueProfile(page, account, previous) {
+  const url = `https://leagueofchallenges.com/search.php?name=${encodeURIComponent(account.gameName + '#' + account.tagLine)}&region=EUW`;
+  const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  if (!response?.ok()) throw new Error(`League of Challenges returned HTTP ${response?.status() ?? 'unknown'}.`);
+  await page.waitForSelector('.summoner-name', { timeout: 15000 });
+  const data = await page.evaluate(() => ({
+    riotId: document.querySelector('.summoner-name')?.textContent.trim(),
+    region: document.querySelector('.server-name')?.textContent.trim(),
+    cards: [...document.querySelectorAll('.challenge-card')].map(card => ({
+      id: new URL(card.querySelector('a[href*="challenge.php?id="]')?.href ?? location.href).searchParams.get('id'),
+      tier: [...card.classList].find(name => name.startsWith('border-'))?.slice(7),
+      // Read the attribute: progress.value clamps values above max (e.g. 122/59).
+      value: card.querySelector('progress')?.getAttribute('value'),
+      maxed: card.querySelector('.progress-points')?.textContent.trim() === 'Maxed'
+    }))
+  }));
+  return normalizeLeagueProfile(account, data, previous);
+}
+
 // Every source gets a chance, including when another source changes its markup.
 export async function firstAvailable(sources, warn = console.warn) {
   const errors = [];

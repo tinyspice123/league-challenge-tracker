@@ -13,9 +13,13 @@ A GitHub Pages dashboard for two fixed League of Legends challenge profiles, ref
 
 Enable GitHub Pages using **GitHub Actions** in the repository's Pages settings. The deployment workflow publishes the repository on every push to `master`. The refresh workflow opens each public Challenges.lol profile in headless Chromium and writes snapshots to `data/profiles/`. No Riot API key or repository secret is required.
 
-The refresh workflow runs every six hours and can also be started manually from the **Actions** tab. For each profile it tries Challenges.lol first, then the public Challenges.GG endpoint used by DarkIntaqt's tracker if loading or parsing fails. No credentials are needed. Fallback responses must match the requested Riot ID and contain valid points and at least 20 unique challenge records. Snapshots identify the source used; the dashboard shows that source and links to its profile.
+The refresh workflow runs every six hours and can also be started manually from the **Actions** tab. For each profile it tries Challenges.lol first, then the public Challenges.GG endpoint described by DarkIntaqt's newer frontend source. If both fail, it opens the public EUW profile on League of Challenges. No credentials are needed. Responses must match the requested Riot ID and contain at least 20 valid challenge records. Snapshots identify the source used; the dashboard shows that source and links to its profile.
 
-If both services have a temporary outage, the existing snapshot and timestamp are kept. Invalid responses remain visible as workflow failures if neither source succeeds. A successful workflow can therefore mean either fresh data or safely retained old data; check the per-profile log lines. The Pages deployment also runs after successful refresh workflows.
+League of Challenges is a limited fallback: it exposes progress but no verified total-points field, and completed cards use generic progress bars. It retains the existing numeric `points` and records their original verification time in optional `pointsUpdatedAt`; repeated limited refreshes preserve that date. Completed Master+ cards use the string `Master+` with `capped: true`, rather than treating a generic 100/100 bar as an exact count. The dashboard explicitly labels both limitations. A profile without a valid previous total cannot use this limited fallback.
+
+If all services have a temporary outage, the existing snapshot and timestamp are kept. Invalid responses remain visible as workflow failures if no source succeeds. A successful workflow can therefore mean fresh data, limited progress with retained total points, or safely retained old data; check the per-profile log lines. The Pages deployment also runs after successful refresh workflows.
+
+For source troubleshooting, the manual Action has an optional `inspect_sources` mode. It checks public alternative sources and logs their response structure without writing snapshots. Normal scheduled refreshes do not run those diagnostics. The active DarkIntaqt site and Challenges.GG are distinct deployments; homepage availability alone does not establish profile API availability.
 
 ## Test before committing
 

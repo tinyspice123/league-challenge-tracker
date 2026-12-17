@@ -30,13 +30,15 @@ test('Riot IDs are split into game name and tag', () => {
 test('challenge API data becomes a dashboard snapshot', () => {
   const snapshot = makeSnapshot(
     { gameName: 'Test', tagLine: 'EUW' },
-    { totalChallengePoints: 1234, challenges: [
+    { source: 'leagueofchallenges.com', pointsUpdatedAt: '2026-12-10T00:00:00.000Z', totalChallengePoints: 1234, challenges: [
       { challengeId: 101, value: 7, level: 'Gold' },
       { challengeId: 102, value: 9 }
     ] },
     '2026-12-12T00:00:00.000Z'
   );
   assert.equal(snapshot.points, 1234);
+  assert.equal(snapshot.source, 'leagueofchallenges.com');
+  assert.equal(snapshot.pointsUpdatedAt, '2026-12-10T00:00:00.000Z');
   assert.deepEqual(snapshot.records['101'], { value: '7', tier: 'Gold' });
   assert.deepEqual(snapshot.records['102'], { value: '9', tier: null });
 });

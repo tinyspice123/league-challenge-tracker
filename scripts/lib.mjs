@@ -29,6 +29,7 @@ export function makeSnapshot(account, player, updatedAt = new Date().toISOString
     records,
     tables: player.tables ?? {},
     source: player.source ?? 'challenges.lol',
+    ...(player.pointsUpdatedAt ? { pointsUpdatedAt: player.pointsUpdatedAt } : {}),
     account: { gameName: account.gameName, tagLine: account.tagLine }
   };
 }

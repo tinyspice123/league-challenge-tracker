@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { makeSnapshot, parseRiotId } from './lib.mjs';
-import { fetchFallback, firstAvailable } from './sources.mjs';
+import { fetchFallback, firstAvailable, scrapeLeagueProfile } from './sources.mjs';
 
 const profiles = JSON.parse(await readFile('profiles.json', 'utf8'));
 if (!Array.isArray(profiles) || profiles.length === 0) {
@@ -71,7 +71,7 @@ try {
   await mkdir('data/profiles', { recursive: true });
   for (const [index, profile] of profiles.entries()) {
     const account = accounts[index];
-    const page = await browser.newPage();
+    const page = await browser.newPage({ locale: 'en-GB' });
     const address = `https://challenges.lol/user/${encodeURIComponent(account.gameName)}/${encodeURIComponent(account.tagLine)}`;
     try {
       const extracted = await firstAvailable([
@@ -97,7 +97,13 @@ try {
         return { points: Number(rawPoints), records, tables: {} };
           });
         } },
-        { name: 'challenges.gg', load: () => fetchFallback(account) }
+        { name: 'challenges.gg', load: () => fetchFallback(account) },
+        { name: 'leagueofchallenges.com', load: async () => {
+          let previous;
+          try { previous = JSON.parse(await readFile(`data/profiles/${profile.slug}.json`, 'utf8')); }
+          catch (error) { if (error.code !== 'ENOENT') throw error; }
+          return scrapeLeagueProfile(page, account, previous);
+        } }
       ]);
       const output = makeSnapshot(account, extracted);
       if (!Number.isSafeInteger(output.points) || output.points < 0) {
@@ -108,10 +114,12 @@ try {
       }
       await writeFile(`data/profiles/${profile.slug}.json`, JSON.stringify(output, null, 2) + '\n');
       console.log(`Updated ${profile.label} from ${output.source}: ${output.points} points, ${Object.keys(output.records).length} challenges`);
+      if (output.pointsUpdatedAt) console.warn(`Total points retained from ${output.pointsUpdatedAt}; only challenge progress was refreshed.`);
     } catch (error) {
       const failures = error instanceof AggregateError ? error.errors : [error];
       if (failures.every(failure => isTransientSourceError(failure) ||
           /Challenges\.GG returned HTTP (?:5\d\d|429)\./u.test(failure.message) ||
+          /League of Challenges returned HTTP (?:5\d\d|429)\./u.test(failure.message) ||
           ['TimeoutError', 'AbortError'].includes(failure.name) || failure.message === 'fetch failed')) {
         console.warn(`Skipped ${profile.label}: all sources are unavailable; keeping the existing snapshot.`);
         continue;

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fetchFallback, firstAvailable, normalizeFallback } from '../scripts/sources.mjs';
+import { fetchFallback, firstAvailable, normalizeFallback, normalizeLeagueProfile } from '../scripts/sources.mjs';
 import { makeSnapshot } from '../scripts/lib.mjs';
 
 const account = { gameName: 'Test Player', tagLine: 'EUW' };
@@ -67,4 +67,47 @@ test('all-source failures are reported together instead of inventing an empty sn
     { name: 'primary', load: async () => { throw new Error('HTTP 522'); } },
     { name: 'fallback', load: async () => { throw new Error('HTTP 503'); } }
   ], () => {}), error => error instanceof AggregateError && error.errors.length === 2);
+});
+
+function limitedFixture() {
+  return {
+    riotId: 'Test Player#EUW', region: 'EU West',
+    cards: Array.from({ length: 20 }, (_, index) => ({
+      id: String(100 + index), tier: index ? 'gold' : 'master', value: index ? '122' : '100', maxed: !index
+    }))
+  };
+}
+const previous = { account, points: 9876, updatedAt: '2026-12-12T00:00:00.000Z' };
+
+test('limited fallback refreshes counts without inventing total points or maxed-card counts', () => {
+  const player = normalizeLeagueProfile(account, limitedFixture(), previous);
+  const snapshot = makeSnapshot(account, player, '2026-12-17T00:00:00.000Z');
+  assert.equal(snapshot.source, 'leagueofchallenges.com');
+  assert.equal(snapshot.points, 9876);
+  assert.equal(snapshot.pointsUpdatedAt, previous.updatedAt);
+  assert.equal(snapshot.updatedAt, '2026-12-17T00:00:00.000Z');
+  assert.deepEqual(snapshot.records[100], { value: 'Master+', tier: 'Master', capped: true });
+  assert.deepEqual(snapshot.records[101], { value: '122', tier: 'Gold' });
+  const again = normalizeLeagueProfile(account, limitedFixture(), snapshot);
+  assert.equal(again.pointsUpdatedAt, previous.updatedAt, 'repeated fallback must not advance total-points freshness');
+});
+
+test('limited fallback rejects wrong identities, missing previous totals and conflicting cards', () => {
+  assert.throws(() => normalizeLeagueProfile(account, limitedFixture(), undefined));
+  assert.throws(() => normalizeLeagueProfile(account, limitedFixture(), { ...previous, account: { ...account, tagLine: 'WRONG' } }));
+  for (const mutate of [
+    data => { data.riotId = 'Other#EUW'; },
+    data => { data.region = 'North America'; },
+    data => { data.cards[1].value = 'bad'; },
+    data => { data.cards[0].tier = 'gold'; },
+    data => { data.cards.push({ ...data.cards[1], value: '999' }); },
+    data => { data.cards.length = 5; }
+  ]) {
+    const data = limitedFixture();
+    mutate(data);
+    assert.throws(() => normalizeLeagueProfile(account, data, previous));
+  }
+  const repeatedTabs = limitedFixture();
+  repeatedTabs.cards.push({ ...repeatedTabs.cards[1] });
+  assert.equal(Object.keys(normalizeLeagueProfile(account, repeatedTabs, previous).records).length, 20);
 });

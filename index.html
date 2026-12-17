@@ -458,7 +458,9 @@ function resetAccount(next) {
 }
 
 function useSnapshot(snapshot) {
-  document.querySelector('#profile-link').href = snapshot.source === 'challenges.gg'
+  document.querySelector('#profile-link').href = snapshot.source === 'leagueofchallenges.com'
+    ? 'https://leagueofchallenges.com/search.php?name='+encodeURIComponent(account)+'&region=EUW'
+    : snapshot.source === 'challenges.gg'
     ? 'https://challenges.gg/profile/'+account.split('#').map(encodeURIComponent).join('-')
     : 'https://challenges.lol/user/'+account.split('#').map(encodeURIComponent).join('/');
   const normalize = value => value.replace(/[‘’]/g,"'");
@@ -576,6 +578,7 @@ if (configuredApi || location.origin === 'http://127.0.0.1:8765') {
       const snapshot = await response.json();
       useSnapshot(snapshot);
       liveStatus.textContent = 'Snapshot from '+(snapshot.source ?? 'challenges.lol')+', checked '+new Date(appliedAt).toLocaleString()+'. Run the GitHub Action to fetch newer data.';
+      if (snapshot.pointsUpdatedAt) liveStatus.textContent += ' Limited fallback: total points last verified '+new Date(snapshot.pointsUpdatedAt).toLocaleString()+'. Completed challenges may show Master+ instead of an exact count.';
     } catch {
       liveStatus.textContent = 'No snapshot exists yet. Run the Refresh challenge profiles workflow.';
     }
