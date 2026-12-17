@@ -57,9 +57,10 @@ export function normalizeLeagueProfile(account, data, previous) {
     const tier = card.tier[0].toUpperCase() + card.tier.slice(1).toLowerCase();
     let record;
     if (card.maxed) {
-      if (!/^(Master|Grandmaster|Challenger)$/u.test(tier)) throw new Error('Unknown maxed challenge tier.');
       // The completed-card progress bar uses a generic 100/100, not an actual count.
-      record = { value: 'Master+', tier, capped: true };
+      const label = /^(Master|Grandmaster|Challenger)$/u.test(tier) ? 'Master+'
+        : /^(None|Unranked)$/u.test(tier) ? 'Maxed' : `${tier}+`;
+      record = { value: label, tier, capped: true };
     } else {
       if (!/^\d+(?:\.\d+)?$/u.test(card.value ?? '') || !Number.isFinite(Number(card.value))) {
         throw new Error('League of Challenges returned an invalid progress count.');

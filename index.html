@@ -488,9 +488,11 @@ function useSnapshot(snapshot) {
       if (isCount(reported)) {
         record.input.value = reported;
       } else if (live.capped) {
-        const minimum = record.targets[6];
-        record.input.value = Math.max(record.input.valueAsNumber || 0,minimum);
-        record.input.title = 'The site shows Master or above. This is at least the displayed count.';
+        const tierIndex = /^(Grandmaster|Challenger)$/i.test(live.tier ?? '') ? 6
+          : tiers.findIndex(tier => tier.toLowerCase() === live.tier?.toLowerCase());
+        const minimum = record.targets[tierIndex];
+        if (minimum !== null && minimum !== undefined) record.input.value = minimum;
+        record.input.title = 'The source shows '+(live.tier ?? 'a completed tier')+'. The exact count is unavailable; this is the tier minimum.';
       }
     }
     const reference = references.get(id);
@@ -578,7 +580,7 @@ if (configuredApi || location.origin === 'http://127.0.0.1:8765') {
       const snapshot = await response.json();
       useSnapshot(snapshot);
       liveStatus.textContent = 'Snapshot from '+(snapshot.source ?? 'challenges.lol')+', checked '+new Date(appliedAt).toLocaleString()+'. Run the GitHub Action to fetch newer data.';
-      if (snapshot.pointsUpdatedAt) liveStatus.textContent += ' Limited fallback: total points last verified '+new Date(snapshot.pointsUpdatedAt).toLocaleString()+'. Completed challenges may show Master+ instead of an exact count.';
+      if (snapshot.pointsUpdatedAt) liveStatus.textContent += ' Limited fallback: total points last verified '+new Date(snapshot.pointsUpdatedAt).toLocaleString()+'. Completed challenges show their tier; exact counts are unavailable.';
     } catch {
       liveStatus.textContent = 'No snapshot exists yet. Run the Refresh challenge profiles workflow.';
     }

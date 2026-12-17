@@ -88,6 +88,10 @@ test('limited fallback refreshes counts without inventing total points or maxed-
   assert.equal(snapshot.updatedAt, '2026-12-17T00:00:00.000Z');
   assert.deepEqual(snapshot.records[100], { value: 'Master+', tier: 'Master', capped: true });
   assert.deepEqual(snapshot.records[101], { value: '122', tier: 'Gold' });
+  const lowerCap = limitedFixture();
+  lowerCap.cards[0].tier = 'gold';
+  assert.deepEqual(normalizeLeagueProfile(account, lowerCap, previous).records[100],
+    { value: 'Gold+', tier: 'Gold', capped: true });
   const again = normalizeLeagueProfile(account, limitedFixture(), snapshot);
   assert.equal(again.pointsUpdatedAt, previous.updatedAt, 'repeated fallback must not advance total-points freshness');
 });
@@ -99,7 +103,7 @@ test('limited fallback rejects wrong identities, missing previous totals and con
     data => { data.riotId = 'Other#EUW'; },
     data => { data.region = 'North America'; },
     data => { data.cards[1].value = 'bad'; },
-    data => { data.cards[0].tier = 'gold'; },
+    data => { data.cards[0].tier = 'unknown'; },
     data => { data.cards.push({ ...data.cards[1], value: '999' }); },
     data => { data.cards.length = 5; }
   ]) {
