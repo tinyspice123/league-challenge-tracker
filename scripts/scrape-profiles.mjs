@@ -52,6 +52,20 @@ async function loadProfile(page, address) {
   });
 }
 
+function isTransientSourceError(error) {
+  const messages = [];
+  let current = error;
+  for (let depth = 0; current && depth < 4; depth += 1) {
+    if (typeof current.message === 'string') messages.push(current.message);
+    current = current.cause;
+  }
+  return messages.some(message =>
+    /Challenges\.lol returned HTTP 5\d\d\./u.test(message) ||
+    /page\.goto: (?:Timeout \d+ms exceeded|net::ERR_|[\w-]+ timed out)/iu.test(message) ||
+    /(?:ECONNRESET|ETIMEDOUT|EAI_AGAIN|socket hang up)/u.test(message)
+  );
+}
+
 try {
   await mkdir('data/profiles', { recursive: true });
   for (const [index, profile] of profiles.entries()) {
@@ -89,8 +103,7 @@ try {
       await writeFile(`data/profiles/${profile.slug}.json`, JSON.stringify(output, null, 2) + '\n');
       console.log(`Updated ${profile.label}: ${output.points} points, ${Object.keys(output.records).length} challenges`);
     } catch (error) {
-      const sourceError = error?.cause?.message ?? error?.message ?? '';
-      if (/Challenges\.lol returned HTTP 5\d\d\./u.test(sourceError)) {
+      if (isTransientSourceError(error)) {
         console.warn(`Skipped ${profile.label}: Challenges.lol is unavailable; keeping the existing snapshot.`);
         continue;
       }
