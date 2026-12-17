@@ -2,6 +2,11 @@ name: Refresh challenge profiles
 
 on:
   workflow_dispatch:
+    inputs:
+      inspect_sources:
+        description: Inspect public alternative sources without writing snapshots
+        type: boolean
+        default: false
   schedule:
     - cron: '17 */6 * * *'
 
@@ -23,8 +28,12 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      - run: node scripts/inspect-sources.mjs
+        if: inputs.inspect_sources == true
       - run: node scripts/scrape-profiles.mjs
+        if: inputs.inspect_sources != true
       - name: Commit refreshed snapshots
+        if: inputs.inspect_sources != true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
