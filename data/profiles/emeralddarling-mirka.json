@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-19T21:16:58.991Z",
-  "points": 23770,
+  "updatedAt": "2026-12-20T04:58:22.834Z",
+  "points": 23775,
   "records": {
     "101301": {
-      "value": "101",
+      "value": "103",
       "tier": "Master"
     },
     "101305": {
@@ -167,15 +167,15 @@
       "tier": "Master"
     },
     "401101": {
-      "value": "2,547",
+      "value": "2,736",
       "tier": "Gold"
     },
     "401104": {
-      "value": "63",
+      "value": "64",
       "tier": "Platinum"
     },
     "401105": {
-      "value": "42",
+      "value": "43",
       "tier": "Diamond"
     },
     "401107": {
@@ -199,12 +199,12 @@
       "tier": "Platinum"
     },
     "401205": {
-      "value": "22",
+      "value": "23",
       "tier": "Master"
     },
     "401206": {
-      "value": "2",
-      "tier": "Bronze"
+      "value": "3",
+      "tier": "Silver"
     },
     "401207": {
       "value": "4",
