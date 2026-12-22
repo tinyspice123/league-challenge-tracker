@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-22T13:59:10.416Z",
-  "points": 24405,
+  "updatedAt": "2026-12-22T23:05:22.700Z",
+  "points": 24525,
   "records": {
     "101301": {
       "value": "103",
@@ -23,19 +23,15 @@
       "tier": "Diamond"
     },
     "203104": {
-      "value": "60",
+      "value": "61",
       "tier": "Master"
     },
     "203202": {
       "value": "1",
       "tier": "Gold"
     },
-    "203301": {
-      "value": "2,985",
-      "tier": "Master"
-    },
     "203304": {
-      "value": "302",
+      "value": "303",
       "tier": "Diamond"
     },
     "203402": {
@@ -75,7 +71,7 @@
       "tier": "Master"
     },
     "301101": {
-      "value": "95",
+      "value": "96",
       "tier": "Platinum"
     },
     "302201": {
@@ -83,7 +79,7 @@
       "tier": "Platinum"
     },
     "302404": {
-      "value": "138",
+      "value": "141",
       "tier": "Platinum"
     },
     "303201": {
@@ -113,14 +109,6 @@
     "303302": {
       "value": "8",
       "tier": "Silver"
-    },
-    "303303": {
-      "value": "1,196",
-      "tier": "Master"
-    },
-    "303403": {
-      "value": "6",
-      "tier": "Master"
     },
     "303407": {
       "value": "1",
@@ -211,7 +199,7 @@
       "tier": "Master"
     },
     "402201": {
-      "value": "60",
+      "value": "61",
       "tier": "Master"
     },
     "402203": {
@@ -223,7 +211,7 @@
       "tier": "Platinum"
     },
     "402205": {
-      "value": "6,271",
+      "value": "6,276",
       "tier": "Diamond"
     },
     "402208": {
@@ -259,7 +247,7 @@
       "tier": "Master"
     },
     "502004": {
-      "value": "212",
+      "value": "215",
       "tier": "Master"
     }
   },
