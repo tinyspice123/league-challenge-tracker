@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T23:05:21.621Z",
+  "updatedAt": "2026-12-23T05:59:19.603Z",
   "points": 11115,
   "records": {
     "101103": {
@@ -11,7 +11,7 @@
       "tier": "Diamond"
     },
     "101105": {
-      "value": "1,182",
+      "value": "1,190",
       "tier": "Diamond"
     },
     "101106": {
@@ -19,7 +19,7 @@
       "tier": "Diamond"
     },
     "101107": {
-      "value": "14.9k",
+      "value": "15k",
       "tier": "Diamond"
     },
     "101108": {
@@ -27,19 +27,19 @@
       "tier": "Diamond"
     },
     "101201": {
-      "value": "15.5k",
+      "value": "15.6k",
       "tier": "Diamond"
     },
     "101202": {
-      "value": "28.5k",
+      "value": "28.6k",
       "tier": "Diamond"
     },
     "101203": {
-      "value": "2,395",
+      "value": "2,410",
       "tier": "Master"
     },
     "101204": {
-      "value": "14.2k",
+      "value": "14.3k",
       "tier": "Platinum"
     },
     "101205": {
@@ -63,7 +63,7 @@
       "tier": "Bronze"
     },
     "101307": {
-      "value": "201",
+      "value": "203",
       "tier": "Diamond"
     },
     "103101": {
@@ -147,7 +147,7 @@
       "tier": "Platinum"
     },
     "202202": {
-      "value": "141",
+      "value": "142",
       "tier": "Diamond"
     },
     "202203": {
@@ -155,7 +155,7 @@
       "tier": "Silver"
     },
     "202204": {
-      "value": "120",
+      "value": "121",
       "tier": "Platinum"
     },
     "202301": {
@@ -171,7 +171,7 @@
       "tier": "Gold"
     },
     "202305": {
-      "value": "272",
+      "value": "273",
       "tier": "Master"
     },
     "203101": {
@@ -199,11 +199,11 @@
       "tier": "Diamond"
     },
     "203301": {
-      "value": "220",
+      "value": "221",
       "tier": "Gold"
     },
     "203302": {
-      "value": "214",
+      "value": "215",
       "tier": "Platinum"
     },
     "203303": {
@@ -315,7 +315,7 @@
       "tier": "Diamond"
     },
     "302102": {
-      "value": "67",
+      "value": "70",
       "tier": "Platinum"
     },
     "302104": {
@@ -335,11 +335,11 @@
       "tier": "Platinum"
     },
     "302301": {
-      "value": "746",
+      "value": "750",
       "tier": "Diamond"
     },
     "302302": {
-      "value": "4,869",
+      "value": "4,878",
       "tier": "Diamond"
     },
     "302303": {
@@ -359,7 +359,7 @@
       "tier": "Platinum"
     },
     "302402": {
-      "value": "312",
+      "value": "313",
       "tier": "Diamond"
     },
     "302404": {
@@ -459,7 +459,7 @@
       "tier": "Diamond"
     },
     "401101": {
-      "value": "916",
+      "value": "926",
       "tier": "Silver"
     },
     "401102": {
@@ -555,7 +555,7 @@
       "tier": "Gold"
     },
     "402102": {
-      "value": "426",
+      "value": "427",
       "tier": "Diamond"
     },
     "402103": {
@@ -563,11 +563,11 @@
       "tier": "Platinum"
     },
     "402104": {
-      "value": "183",
+      "value": "184",
       "tier": "Platinum"
     },
     "402105": {
-      "value": "161",
+      "value": "162",
       "tier": "Platinum"
     },
     "402106": {
@@ -575,15 +575,15 @@
       "tier": "Platinum"
     },
     "402107": {
-      "value": "1,692",
+      "value": "1,698",
       "tier": "Platinum"
     },
     "402108": {
-      "value": "4,303",
+      "value": "4,309",
       "tier": "Diamond"
     },
     "402109": {
-      "value": "23",
+      "value": "24",
       "tier": "Platinum"
     },
     "402201": {
@@ -599,7 +599,7 @@
       "tier": "Gold"
     },
     "402204": {
-      "value": "3,004",
+      "value": "3,055",
       "tier": "Silver"
     },
     "402205": {
@@ -623,15 +623,15 @@
       "tier": "Diamond"
     },
     "402401": {
-      "value": "1,800",
+      "value": "1,807",
       "tier": "Master"
     },
     "402402": {
-      "value": "4,412",
+      "value": "4,413",
       "tier": "Diamond"
     },
     "402403": {
-      "value": "1,263",
+      "value": "1,265",
       "tier": "Master"
     },
     "402404": {
@@ -659,7 +659,7 @@
       "tier": "Diamond"
     },
     "402503": {
-      "value": "74.5k",
+      "value": "74.7k",
       "tier": "Diamond"
     },
     "501001": {
